@@ -100,7 +100,7 @@ Tools for discovering publicly available information associated with individuals
 | Module | Description |
 | :--- | :--- |
 | **Username Recon** | Searches across 70+ major social networks and online platforms to identify profiles associated with a username. |
-| **Email Footprint** | Checks known data breaches, Gravatar profiles, GitHub associations, and public PGP keyservers. |
+| **Email Footprint** | Checks known data breaches with Password Level, Gravatar profiles, GitHub associations, and public PGP keyservers. |
 | **Phone Lookup** | Extracts carrier and regional information, evaluates VoIP/burner indicators, checks public spam databases, and generates targeted Google Dorks. |
 | **GitHub Leaker** | Analyzes public GitHub push events to extract commit author identities and email addresses from commit metadata. |
 
@@ -230,54 +230,80 @@ For faster workflows and rapid pivoting across modules, BasedRecon includes **BS
 ruby bin/basedrecon --console
 ```
 
-### Example Workflow
+### Example Workflow (email module)
 
 ```text
-basedrecon > modules
+[*] Console mode. Type 'help' for commands or 'run menu' for the visual HUD.
 
-AVAILABLE MODULES AND DESCRIPTION
-1    individual/username    Searches for a username across 70+ main social networks
-2    individual/email       Checks data breaches, Gravatar, GitHub, and PGP keys
-3    individual/phone       Extracts carrier, burner risk, spam DBs, and deep dorks
-4    individual/github      Extracts real author names and hidden emails from push events
-5    corporate/cnpj         Retrieves partners (QSA), share capital, and federal status
-6    corporate/identity     Maps official RDAP owner and DMARC policy
-7    corporate/adminpanel   Search for admin pages using two wordlists (quick and complete)
-8    corporate/dork         Interactive TTY selector for organization search dorks (docs, configs, logins, subdomains)
-9    corporate/massive      [AUTO] Full OSINT pipeline + Live Local HTML Report Server
-10   network/domain         Maps DNS records (A, MX, NS, SPF/TXT) and subdomains
-11   network/shodan         Enumerates open ports, services, CVEs, and Nmap Active Scan
-12   network/web            [ACTIVE] CMS & WAF/CDN detection, and OWASP headers
-13   network/ip             Extracts physical coordinates, ISP, and BGP ASN details
-14   network/bssid          Identifies hardware vendor (OUI) and MAC address properties from a BSSID
-15   network/vuln           [ACTIVE] Fast CVE Lookup, CORS & Critical Files exposure
-16   forensics/metadata     Extracts hidden EXIF, author, and GPS data from files
+basedrecon > use 2
+[*] Loaded module: individual/email
+basedrecon (individual/email) > set target example123@gmail.com
+TARGET => example123@gmail.com
+basedrecon (individual/email) > run
 
-basedrecon > use 6
-[*] Loaded module: corporate/identity
-basedrecon (corporate/identity) > options
+[*] Starting Email Footprint for: example123@gmail.com...
 
-MODULE OPTIONS
-  Module   : corporate/identity
-  TARGET   : (not set)
-  Expected : target company domain (e.g. company.com)
+ - [1/4] DOMAIN & MAIL SERVERS (MX)
+[+] Mail Server : alt4.gmail-smtp-in.l.google.com (Priority: 40)
+[+] Mail Server : alt2.gmail-smtp-in.l.google.com (Priority: 20)
+[+] Mail Server : gmail-smtp-in.l.google.com (Priority: 5)
+[+] Mail Server : alt3.gmail-smtp-in.l.google.com (Priority: 30)
+[+] Mail Server : alt1.gmail-smtp-in.l.google.com (Priority: 10)
 
-basedrecon (corporate/identity) > set target example.com
-TARGET => example.com
-basedrecon (corporate/identity) > run
+ - [2/4] REGISTERED ACCOUNTS (HOLEHE)
+[*] Probing public endpoints via holehe...
+[+] Registered  : any.do
+[+] Registered  : freelancer.com
+[+] Registered  : lastpass.com
+[+] Registered  : spotify.com
+[+] Registered  : twitter.com
+[+] Registered  : vrbo.com
+[+] Registered  : xvideos.com
+[+] Total Hits  : 7 platforms
 
-[*] Querying Official RDAP Registry & Cloud Identity for: example.com
+ - [3/4] GITHUB COMMIT LEAKS
+[+] Real Name   : nithin
+[+] GitHub User : https://github.com/Balinating
+[+] Sample Repo : https://github.com/nithinkumars639-cloud/git-bash1
+[+] Total Hits  : 62 commits found
 
-[1/2] - OFFICIAL RDAP REGISTRY DATA
-[+] Domain Status   : client delete prohibited, client transfer prohibited, client update prohibited
-[+] DNSSEC Signed?  : Yes
-[+] Legal Owner/Org : RESERVED-Internet Assigned Numbers Authority
-[+] Document / ID   : 376
+ - [4/4] DATA BREACHES (XposedOrNot)
+[!] Exposure    : Found in 93 data breaches
+[!] Risk Level  : [High]
+[!] Leaked Data : Email addresses, Names, Passwords, Dates of birth, Device information, Genders, IP addresses, Phone numbers, Physical addresses, Geographic locations, Usernames, Browsers, Profile photos, Social media profiles
 
-[2/2] - DMARC POLICY & SECURITY CONTACT EXTRACTION
-[+] DMARC Record    : v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s
-[+] Policy Status   : REJECT (Strict Anti-Spoofing Active)
-basedrecon (corporate/identity) >
+[*] Breach Breakdown:
+    [?] Found 93 breaches. List all of them? [y/N]: y
+    -> Last.fm                  (password level: Easy To Crack)
+    -> Dropbox                  (password level: Hard To Crack)
+    -> Adobe                    (password level: Easy To Crack)
+    -> Imesh                    (password level: Easy To Crack)
+    -> WeHeartIt                (password level: Easy To Crack)
+    -> Bitly                    (password level: Hard To Crack)
+    -> ClearvoiceSurveys        (password level: Plaintext)
+    -> GoGames                  (password level: Easy To Crack)
+    -> R2games                  (password level: Easy To Crack)
+    -> Lifeboat                 (password level: Easy To Crack)
+    -> Funimation               (password level: Easy To Crack)
+    -> i-Dressup                (password level: Plaintext)
+    -> Wishbone                 (password level: Easy To Crack)
+    -> Digimon                  (no password leaked)
+    -> Leet                     (password level: Hard To Crack)
+    -> ExploitIN                (password level: Plaintext)
+    -> Dailymotion              (password level: Hard To Crack)
+    -> ModernBusinessSolutions  (no password leaked)
+    -> CashCrate                (password level: Plaintext)
+    -> SubaGames                (password level: Easy To Crack)
+    -> FashionFantasyGame       (password level: Easy To Crack)
+    -> Livejournal              (password level: Plaintext)
+    -> 1.4BillionRecords        (no password leaked)
+    -> Edmodo                   (password level: Hard To Crack)
+    -> MyHeritage               (password level: Easy To Crack)
+    -> Chegg                    (password level: Easy To Crack)
+    -> MyFitnessPal             (password level: Easy To Crack)
+    -> Houzz                    (no password leaked)
+    -> EyeEm                    (password level: Exposed)
+    -> ShareThis                (password level: Exposed)
 ```
 
 ### Console Commands
