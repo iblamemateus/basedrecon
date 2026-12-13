@@ -21,46 +21,9 @@
 
 Use o **Visual HUD** para navegar pelos menus ou abra o **BSRConsole** para usar a linha de comando interativa.
 
-<!-- HUD principal: use o nome do novo print com apelidos na tela e sem IP local e, em seguida, descomente este bloco.
 <p align="center">
-  <img src="images/MAIN-HUD-FILENAME.png" alt="Visual HUD do BasedRecon com o menu principal" width="880">
+  <a href="images/example01.png"><img src="images/example01.png" alt="Visual HUD do BasedRecon com o menu principal" width="880"></a>
 </p>
--->
-
-## Relatórios HTML interativos
-
-O **Massive Complete Recon** pode exibir resultados em um relatório HTML interativo com exportação para PDF. O servidor do relatório roda localmente em `127.0.0.1:4444`.
-
-<!-- Descomente após trocar o print atual do relatório por uma demonstração com dados fictícios ou sem informações sensíveis.
-<p align="center">
-  <img src="images/report.png" alt="Relatório HTML local do BasedRecon com dados de demonstração" width="880">
-</p>
--->
-
-## Galeria de módulos
-
-O Visual HUD agrupa os módulos por categoria para você ir direto às ferramentas de que precisa.
-
-<!-- Coloque apenas os novos prints, sem dados de terceiros nem informações sensíveis, em images/ e envie os PNGs no mesmo commit dos dois READMEs. -->
-<table align="center">
-  <tr>
-    <td align="center" width="50%"><img src="images/example01.png" alt="Print 1 da galeria do BasedRecon" width="440"></td>
-    <td align="center" width="50%"><img src="images/example02.png" alt="Print 2 da galeria do BasedRecon" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example03.png" alt="Print 3 da galeria do BasedRecon" width="440"></td>
-    <td align="center" width="50%"><img src="images/example04.png" alt="Print 4 da galeria do BasedRecon" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example06.png" alt="Print 6 da galeria do BasedRecon" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example07.png" alt="Print 7 da galeria do BasedRecon" width="440"></td>
-    <td align="center" width="50%"><img src="images/example08.png" alt="Menu de rede e infraestrutura do BasedRecon" width="440"></td>
-  </tr>
-</table>
-
----
 
 ## Instalação e dependências
 
@@ -75,8 +38,10 @@ O Visual HUD agrupa os módulos por categoria para você ir direto às ferrament
 ```bash
 git clone https://github.com/iblamemateus/basedrecon.git
 cd basedrecon
-ruby install.rb
+ruby install.rb (para uma instalação automática)
 ```
+
+O instalador também verifica e pode instalar dependências do sistema.
 
 ### Dependências externas
 
@@ -88,7 +53,65 @@ ruby install.rb
 
 Se o ExifTool não estiver disponível após a instalação, instale-o pelo gerenciador de pacotes. O pacote se chama `libimage-exiftool-perl` no Debian e no Ubuntu, `perl-image-exiftool` no Arch, `exiftool` no Homebrew e `OliverBetz.ExifTool` no WinGet.
 
+## Galeria de módulos
+
+O Visual HUD agrupa os módulos por categoria para você ir direto às ferramentas de que precisa.
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><a href="images/example01.png"><img src="images/example01.png" alt="Print 1 da galeria do BasedRecon" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example02.png"><img src="images/example02.png" alt="Print 2 da galeria do BasedRecon" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example03.png"><img src="images/example03.png" alt="Print 3 da galeria do BasedRecon" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example04.png"><img src="images/example04.png" alt="Print 4 da galeria do BasedRecon" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example05.png"><img src="images/example05.png" alt="Print 5 da galeria do BasedRecon" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example06.png"><img src="images/example06.png" alt="Print 6 da galeria do BasedRecon" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example07.png"><img src="images/example07.png" alt="Print 7 da galeria do BasedRecon" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example08.png"><img src="images/example08.png" alt="Menu de rede e infraestrutura do BasedRecon" width="440"></a></td>
+  </tr>
+</table>
+
 ---
+
+## Console interativo (`BSRConsole`)
+
+O **BSRConsole** é um shell leve para navegar pelas ferramentas no terminal. O formato de saída é o mesmo em todos os módulos, dá contexto aos resultados e diferencia avisos de erros.
+
+### Como abrir
+
+```bash
+ruby bin/basedrecon --console
+```
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><a href="images/console01.png"><img src="images/console01.png" alt="BSRConsole 01" width="280"></a></td>
+    <td align="center" width="33%"><a href="images/console02.png"><img src="images/console02.png" alt="BSRConsole 02" width="280"></a></td>
+    <td align="center" width="33%"><a href="images/console03.png"><img src="images/console03.png" alt="BSRConsole 03" width="280"></a></td>
+  </tr>
+</table>
+
+### Navegação no console
+
+| Comando | Descrição |
+| :--- | :--- |
+| `modules` | Lista os módulos disponíveis. |
+| `options` | Mostra os dados de entrada do módulo selecionado. |
+| `menu` | Volta ao Visual HUD. |
+| `back` | Sai do módulo selecionado. |
+| `clear` | Limpa a tela do terminal. |
+| `exit` / `quit` | Fecha o BasedRecon. |
+
+---
+
+## Relatórios HTML interativos
+
+O **Massive Complete Recon** pode exibir resultados em um relatório HTML interativo com exportação para PDF. O servidor do relatório roda localmente em `127.0.0.1:4444`.
 
 ## Módulos
 
@@ -120,7 +143,7 @@ Se o ExifTool não estiver disponível após a instalação, instale-o pelo gere
 | **Shodan Host Recon** | Resume informações públicas sobre infraestrutura e serviços. |
 | **IP Geolocation & ASN** | Consulta a localização aproximada de endereços IP e informações sobre quem administra a rede. |
 | **BSSID / MAC Inspector** | Usa prefixos de endereços de hardware para identificar fabricantes e resumir características dos endereços. |
-| **Fast Web Vuln Scanner** | Sinaliza possíveis problemas de segurança na web para revisão. Os resultados exigem validação independente. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Temporariamente desativado na `main`, mesmo que o HUD ainda o mostre como ativo. |
 
 ### 4. Metadados e perícia de arquivos
 
@@ -155,52 +178,6 @@ ruby bin/basedrecon
 | `-h`, `--help` | Mostra a ajuda de uso. |
 | `-v`, `--version` | Exibe a versão atual. |
 
-### Exemplo: inspecionar uma imagem local
-
-1. Crie uma imagem em branco ou use uma foto sua e salve uma cópia como `demo.png` na pasta do projeto.
-2. Abra o Visual HUD e selecione **Metadata & File Forensics**, depois **File Metadata**.
-3. Digite `./demo.png`. Confira quais campos aparecem. Uma imagem de demonstração pode mostrar seu formato e suas dimensões sem conter dados de GPS.
-
-Um arquivo pode conter datas, nomes de dispositivos ou coordenadas de GPS que não aparecem na imagem. Revise a saída antes de compartilhá-la.
-
----
-
-## Console interativo (`BSRConsole`)
-
-O **BSRConsole** é um shell leve para navegar pelas ferramentas no terminal. O formato de saída é o mesmo em todos os módulos, dá contexto aos resultados e diferencia avisos de erros.
-
-<!-- Use apenas os novos prints do console em images/. Não reutilize os prints antigos. -->
-<p align="center">
-  <img src="images/console01.png" alt="Print 1 do BSRConsole" width="880">
-</p>
-
-<p align="center">
-  <img src="images/console02.png" alt="Print 2 do BSRConsole" width="880">
-</p>
-
-<p align="center">
-  <img src="images/console03.png" alt="Console interativo do BasedRecon com um exemplo do Email Footprint" width="880">
-</p>
-
-### Como abrir
-
-```bash
-ruby bin/basedrecon --console
-```
-
-### Navegação no console
-
-| Comando | Descrição |
-| :--- | :--- |
-| `modules` | Lista os módulos disponíveis. |
-| `options` | Mostra os dados de entrada do módulo selecionado. |
-| `menu` | Volta ao Visual HUD. |
-| `back` | Sai do módulo selecionado. |
-| `clear` | Limpa a tela do terminal. |
-| `exit` / `quit` | Fecha o BasedRecon. |
-
----
-
 ## Aviso legal
 
 O BasedRecon se destina a **fins educacionais, avaliações de segurança autorizadas e pesquisa defensiva**. Trabalhe apenas com arquivos e sistemas que você possui ou tem autorização para avaliar. Confira os resultados antes de tirar conclusões e remova informações pessoais antes de compartilhar prints ou relatórios. Você é responsável pelo uso da ferramenta e pelo cumprimento das leis aplicáveis.
@@ -214,3 +191,5 @@ O BasedRecon se destina a **fins educacionais, avaliações de segurança autori
   </p>
   <sub>Além da superfície. A fundo na inteligência.</sub>
 </div>
+
+[Licença MIT](LICENSE)

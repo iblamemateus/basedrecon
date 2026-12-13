@@ -21,46 +21,11 @@
 
 Use the **Visual HUD** for a menu-driven interface or open **BSRConsole** for an interactive command-line interface.
 
-<!-- Main HUD: set the filename to the new capture with display aliases and no local IP, then uncomment this block.
 <p align="center">
-  <img src="images/MAIN-HUD-FILENAME.png" alt="BasedRecon Visual HUD showing the main menu" width="880">
+  <a href="images/example01.png"><img src="images/example01.png" alt="BasedRecon Visual HUD showing the main menu" width="880"></a>
 </p>
--->
 
-## Live HTML Reports
-
-**Massive Complete Recon** can display results in an interactive HTML report with PDF export. The report server runs locally at `127.0.0.1:4444`.
-
-<!-- Uncomment after replacing the current report screenshot with a fictional or sanitized demo.
-<p align="center">
-  <img src="images/report.png" alt="BasedRecon local HTML report showing demo data" width="880">
-</p>
--->
-
-## Module Showcase
-
-The Visual HUD groups modules by category, so you can go straight to the tools you need.
-
-<!-- Put only the replacement screenshots, without third-party data or sensitive information, in images/ and commit them with both READMEs. -->
-<table align="center">
-  <tr>
-    <td align="center" width="50%"><img src="images/example01.png" alt="BasedRecon gallery screenshot 1" width="440"></td>
-    <td align="center" width="50%"><img src="images/example02.png" alt="BasedRecon gallery screenshot 2" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example03.png" alt="BasedRecon gallery screenshot 3" width="440"></td>
-    <td align="center" width="50%"><img src="images/example04.png" alt="BasedRecon gallery screenshot 4" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example06.png" alt="BasedRecon gallery screenshot 6" width="440"></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="images/example07.png" alt="BasedRecon gallery screenshot 7" width="440"></td>
-    <td align="center" width="50%"><img src="images/example08.png" alt="BasedRecon Network and Infrastructure menu" width="440"></td>
-  </tr>
-</table>
-
----
+[Quick Module Guide](#quick-module-guide)
 
 ## Installation & Dependencies
 
@@ -75,8 +40,10 @@ The Visual HUD groups modules by category, so you can go straight to the tools y
 ```bash
 git clone https://github.com/iblamemateus/basedrecon.git
 cd basedrecon
-ruby install.rb
+ruby install.rb (for automatic install)
 ```
+
+The installer can install system dependencies.
 
 ### External Dependencies
 
@@ -88,7 +55,151 @@ ruby install.rb
 
 If ExifTool isn't available after setup, install it with your package manager. The package is `libimage-exiftool-perl` on Debian and Ubuntu, `perl-image-exiftool` on Arch, `exiftool` with Homebrew, and `OliverBetz.ExifTool` with WinGet.
 
+## Quick Module Guide
+
+The [`docs/` index](docs/README.md) lists the **Username Recon**, **IP Geolocation & ASN**, and **Shodan Host Recon** guides.
+
+- [Username Recon](docs/individual-username.md)
+- [IP Geolocation & ASN](docs/network-ip.md)
+- [Shodan Host](docs/network-shodan.md)
+## Module Showcase
+
+The Visual HUD groups modules by category, so you can go straight to the tools you need.
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><a href="images/example01.png"><img src="images/example01.png" alt="BasedRecon gallery screenshot 1" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example02.png"><img src="images/example02.png" alt="BasedRecon gallery screenshot 2" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example03.png"><img src="images/example03.png" alt="BasedRecon gallery screenshot 3" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example04.png"><img src="images/example04.png" alt="BasedRecon gallery screenshot 4" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example05.png"><img src="images/example05.png" alt="BasedRecon gallery screenshot 5" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example06.png"><img src="images/example06.png" alt="BasedRecon gallery screenshot 6" width="440"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="images/example07.png"><img src="images/example07.png" alt="BasedRecon gallery screenshot 7" width="440"></a></td>
+    <td align="center" width="50%"><a href="images/example08.png"><img src="images/example08.png" alt="BasedRecon Network and Infrastructure menu" width="440"></a></td>
+  </tr>
+</table>
+
 ---
+
+## Interactive Console (`BSRConsole`)
+
+**BSRConsole** is a lightweight shell for browsing the toolkit from your terminal. Its shared output formatter adds context to results and distinguishes warnings and errors.
+
+### Launch
+
+```bash
+ruby bin/basedrecon --console
+```
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><a href="images/console01.png"><img src="images/console01.png" alt="BSRConsole 01" width="280"></a></td>
+    <td align="center" width="33%"><a href="images/console02.png"><img src="images/console02.png" alt="BSRConsole 02" width="280"></a></td>
+    <td align="center" width="33%"><a href="images/console03.png"><img src="images/console03.png" alt="BSRConsole 03" width="280"></a></td>
+  </tr>
+</table>
+
+### Console Navigation
+
+| Command | Description |
+| :--- | :--- |
+| `modules` | Lists the available modules. |
+| `options` | Shows the selected module's inputs. |
+| `menu` | Returns to the Visual HUD. |
+| `back` | Returns from the selected module. |
+| `clear` | Clears the terminal screen. |
+| `exit` / `quit` | Exits BasedRecon. |
+
+### Module List Excerpt
+
+The `modules` command shows the catalog. The excerpt below does not run a module.
+
+```text
+basedrecon > modules
+
+AVAILABLE MODULES AND DESCRIPTION
+1    individual/username    Searches for a username across 70+ main social networks
+2    individual/email       Checks MX records, holehe account hits, GitHub commits, and data breaches
+3    individual/phone       Extracts carrier, burner risk, spam DBs, and deep dorks
+4    individual/github      Extracts real author names and hidden emails from push events
+5    corporate/cnpj         Retrieves partners (QSA), share capital, and federal status
+6    corporate/identity     Maps official RDAP owner and DMARC policy
+7    corporate/adminpanel   Search for admin pages using two wordlists (quick and complete)
+8    corporate/dork         Interactive TTY selector for organization search dorks (docs, configs, logins, subdomains)
+9    corporate/massive      [AUTO] Full OSINT pipeline + Live Local HTML Report Server
+10   network/domain         Maps DNS records (A, MX, NS, SPF/TXT) and subdomains
+11   network/shodan         Enumerates open ports, services, CPEs, and Nmap Active Scan
+12   network/web            [ACTIVE] CMS & WAF/CDN detection, and OWASP headers
+13   network/ip             Extracts physical coordinates, ISP, and BGP ASN details
+14   network/bssid          Identifies hardware vendor (OUI) and MAC address properties from a BSSID
+15   network/vuln           [ACTIVE] Fast CVE Lookup, CORS & Critical Files exposure
+16   forensics/metadata     Extracts hidden EXIF, author, and GPS data from files
+
+basedrecon > use 2
+[*] Loaded module: individual/email
+basedrecon (individual/email) > set target example@example.com
+TARGET => example@example.com
+basedrecon (individual/email) > run
+
+[*] Starting Email Footprint for: example@example.com...
+
+ - [1/4] DOMAIN & MAIL SERVERS (MX)
+[+] Mail Server :  (Priority: 0)
+
+ - [2/4] REGISTERED ACCOUNTS (HOLEHE)
+[*] Probing public endpoints via holehe...
+[+] Registered  : any.do
+[+] Registered  : flickr.com
+[+] Registered  : freelancer.com
+[+] Registered  : lastpass.com
+[+] Registered  : office365.com
+[+] Registered  : plurk.com
+[+] Registered  : rambler.ru
+[+] Registered  : spotify.com
+[+] Registered  : twitter.com
+[+] Registered  : wordpress.com
+[+] Registered  : xnxx.com
+[+] Registered  : xvideos.com
+[+] Total Hits  : 12 platforms
+
+ - [3/4] GITHUB COMMIT LEAKS
+[+] Real Name   : example
+[+] GitHub User : Unlinked
+[+] Sample Repo : https://github.com/e9ae9933/GenshinInCradle
+[+] Total Hits  : 321842 commits found
+
+ - [4/4] DATA BREACHES (XposedOrNot)
+[!] Exposure    : Found in 297 data breaches
+[!] Risk Level  : [Critical]
+[!] Leaked Data : Email addresses, Names, Physical addresses, Phone numbers, Usernames, Passwords, Dates of birth, Genders, Geographic locations, Employers, Job titles, IP addresses, Vehicle registration numbers, Browser user agents, Device information, Government issued IDs, Customer support tickets, Purchases, Social media profiles, Partial government issued IDs, Instant messenger identities, Vehicle details, Social security numbers, Partial credit card data, Government IDs, Credit cards, Security questions and answers, Profile photos, Marital statuses, Browser user agent details, Private messages, Languages, Account balances, Website activity, Historical passwords, Credit card details
+
+[*] Breach Breakdown:
+    [?] Found 297 breaches. List all of them? [y/N]: y
+    -> Elance                   (password level: Easy To Crack)
+    -> Neteller                 (no password leaked)
+    -> LinkedIn                 (password level: Easy To Crack)
+    -> Last.fm                  (password level: Easy To Crack)
+    -> Tianya                   (no password leaked)
+    -> 17173                    (password level: Plaintext)
+    -> Stratfor                 (password level: Easy To Crack)
+    -> Dropbox                  (password level: Hard To Crack)
+    -> Netlog                   (password level: Plaintext)
+    -> Disqus                   (password level: Easy To Crack)
+    -> HeroesofNewerth          (password level: Plaintext)
+    -> WHMCS                    (password level: Exposed)
+```
+
+---
+
+## Live HTML Reports
+
+**Massive Complete Recon** can display results in an interactive HTML report with PDF export. The report server runs locally at `127.0.0.1:4444`.
 
 ## Modules
 
@@ -120,7 +231,7 @@ If ExifTool isn't available after setup, install it with your package manager. T
 | **Shodan Host Recon** | Summarizes public infrastructure and service information. |
 | **IP Geolocation & ASN** | Looks up approximate IP geolocation and network ownership information. |
 | **BSSID / MAC Inspector** | Uses hardware address prefixes to identify manufacturers and summarize address properties. |
-| **Fast Web Vuln Scanner** | Flags potential web security issues for review. Results require independent validation. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Temporarily disabled on `main`, even if the HUD still shows it as active. |
 
 ### 4. Metadata & File Forensics
 
@@ -135,10 +246,6 @@ If ExifTool isn't available after setup, install it with your package manager. T
 | **API Key Manager** | Manages optional credentials for supported integrations. |
 
 ---
-
-## Module Documentation
-
-See [`docs/`](docs/README.md) for module notes, supported inputs, and configuration details.
 
 ## Usage
 
@@ -155,52 +262,6 @@ ruby bin/basedrecon
 | `-h`, `--help` | Shows usage help. |
 | `-v`, `--version` | Prints the current version. |
 
-### Example: Inspect a Local Image
-
-1. Create a blank image or use a photo you own, then save a copy as `demo.png` in the project folder.
-2. Open the Visual HUD and choose **Metadata & File Forensics**, then **File Metadata**.
-3. Enter `./demo.png`. Check which fields are present. A clean demo image may show its format and dimensions but have no GPS data.
-
-A file can contain dates, device names, or GPS coordinates that aren't visible in the image. Review the output before sharing it.
-
----
-
-## Interactive Console (`BSRConsole`)
-
-**BSRConsole** is a lightweight shell for browsing the toolkit from your terminal. Its shared output formatter adds context to results and distinguishes warnings and errors.
-
-<!-- Use only the replacement console screenshots in images/. Do not reuse the old captures. -->
-<p align="center">
-  <img src="images/console01.png" alt="BSRConsole screenshot 1" width="880">
-</p>
-
-<p align="center">
-  <img src="images/console02.png" alt="BSRConsole screenshot 2" width="880">
-</p>
-
-<p align="center">
-  <img src="images/console03.png" alt="BasedRecon interactive console showing an Email Footprint example" width="880">
-</p>
-
-### Launch
-
-```bash
-ruby bin/basedrecon --console
-```
-
-### Console Navigation
-
-| Command | Description |
-| :--- | :--- |
-| `modules` | Lists the available modules. |
-| `options` | Shows the selected module's inputs. |
-| `menu` | Returns to the Visual HUD. |
-| `back` | Returns from the selected module. |
-| `clear` | Clears the terminal screen. |
-| `exit` / `quit` | Exits BasedRecon. |
-
----
-
 ## Legal Disclaimer
 
 BasedRecon is intended for **education, authorized security assessments, and defensive research**. Work only with files and systems you own or have permission to assess. Check results before drawing conclusions and remove personal information before sharing screenshots or reports. You are responsible for how you use the tool and for following applicable laws.
@@ -214,3 +275,5 @@ BasedRecon is intended for **education, authorized security assessments, and def
   </p>
   <sub>Beyond the Surface. Into the Intelligence.</sub>
 </div>
+
+[MIT License](LICENSE)
