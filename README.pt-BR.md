@@ -52,7 +52,6 @@ O Visual HUD agrupa os módulos por categoria para você ir direto às ferrament
     <td align="center" width="50%"><img src="images/example04.png" alt="Print 4 da galeria do BasedRecon" width="440"></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="images/example05.png" alt="Print 5 da galeria do BasedRecon" width="440"></td>
     <td align="center" width="50%"><img src="images/example06.png" alt="Print 6 da galeria do BasedRecon" width="440"></td>
   </tr>
   <tr>
