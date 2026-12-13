@@ -142,7 +142,7 @@ O **Massive Complete Recon** pode exibir resultados em um relatório HTML intera
 | **Shodan Host Recon** | Enumera portas abertas, serviços e CPEs, consulta referências de vulnerabilidades via Shodan InternetDB e oferece varredura ativa opcional com Nmap. |
 | **IP Geolocation & ASN** | Extrai coordenadas geográficas aproximadas, detalhes de provedor (ISP) e informações de BGP ASN. |
 | **BSSID / MAC Inspector** | Identifica fabricantes de hardware por consulta OUI e inspeciona propriedades de endereços MAC/BSSID. |
-| **Fast Web Vuln Scanner (VulnSpider)** | Realiza fingerprinting de servidor, consultas de CVEs e verificação de falhas de CORS com pivoting interativo (`y/N`) para o **Shodan Host Recon** *(temporariamente desativado na `main`, mesmo aparecendo no HUD)*. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Realiza fingerprinting de servidor, consultas de CVEs e verificação de falhas de CORS com pivoting interativo (`y/N`) para o **Shodan Host Recon** *(em breve mais vulnerabilidades web a serem implementadas)*. |
 
 ### 4. Metadados e Perícia de Arquivos
 
