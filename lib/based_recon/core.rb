@@ -340,13 +340,6 @@ module BasedRecon
         str.gsub(/\e\[[0-9;]*m/, "").length
       end
 
-      def detect_local_ip
-        addr = Socket.ip_address_list.find { |a| a.ipv4? && !a.ipv4_loopback? }
-        addr ? addr.ip_address : "127.0.0.1"
-      rescue StandardError
-        "127.0.0.1"
-      end
-
       def clear_screen
         Gem.win_platform? ? system("cls") : system("clear")
       end
