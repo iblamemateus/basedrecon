@@ -136,7 +136,10 @@ class VulnSpider
   def prompt_shodan_pivot(host)
     return unless interactive_input?
     return if host.to_s.strip.empty?
+<<<<<<< HEAD
     return if pivot_already_ran?("ShodanHost", host)
+=======
+>>>>>>> bc830da4f2d2bb5a89ca9ebbd654a3f193fc5fa9
 
     puts "\n#{CYAN}[?]#{RESET} Next-step infrastructure pivot for \e[97m#{host}#{RESET}:"
     puts hint("Correlates web findings with open ports, banners, CPEs, and InternetDB CVEs (PaaS/CDN IPs may belong to the edge provider).")
@@ -153,13 +156,28 @@ class VulnSpider
 
     puts "\n#{GREEN}[*]#{RESET} Pivoting to ShodanHost for: \e[1m#{host}#{RESET}\n"
     ShodanHost.new(host).run
+<<<<<<< HEAD
     mark_pivot_ran("ShodanHost", host)
+=======
+>>>>>>> bc830da4f2d2bb5a89ca9ebbd654a3f193fc5fa9
     pivot_divider
   rescue StandardError => error
     puts "\e[31m[-]#{RESET} #{critical_badge('PIVOT FAILED')} (ShodanHost -> #{host}): #{error.message}"
     pivot_divider
   end
 
+<<<<<<< HEAD
+=======
+  def interactive_input?
+    return false if $stdin.nil? || $stdin.closed?
+    return true if $stdin.tty?
+
+    $stdin == STDIN && !$stdin.eof?
+  rescue IOError
+    return false
+  end
+
+>>>>>>> bc830da4f2d2bb5a89ca9ebbd654a3f193fc5fa9
   def http_get(path, extra_headers = {})
     uri = URI.parse("#{@base_url}#{path}")
     Net::HTTP.start(uri.host, uri.port, use_ssl: true, verify_mode: OpenSSL::SSL::VERIFY_NONE, open_timeout: 5, read_timeout: 5) do |http|
@@ -170,4 +188,7 @@ class VulnSpider
     return nil
   end
 end
+<<<<<<< HEAD
 
+=======
+>>>>>>> bc830da4f2d2bb5a89ca9ebbd654a3f193fc5fa9
