@@ -210,43 +210,43 @@ basedrecon (individual/email) > run
 
 | Module | Description |
 | :--- | :--- |
-| **Username Recon** | Checks public platforms for matching usernames. A match does not establish that two profiles belong to the same person. |
-| **Email Footprint** | Summarizes signals from public sources and breach notifications. Findings may be incomplete or incorrect. |
-| **Phone Lookup** | Summarizes publicly available number, carrier, and region information. |
-| **GitHub Leaker** | Reviews author metadata in public GitHub activity. |
+| **Username Recon** | Searches for a username across 70+ major social networks and platforms, with interactive `y/N` pivoting to **GitHub Leaker** when a GitHub profile is found. A match alone does not confirm that two profiles belong to the same person. |
+| **Email Footprint** | Checks MX records, `holehe` account hits, GitHub commit leaks, and known data breaches. |
+| **Phone Lookup** | Extracts carrier and regional details, evaluates burner/VoIP indicators, checks spam databases, and builds targeted search dorks. |
+| **GitHub Leaker** | Extracts real author names and exposed commit emails from public GitHub push events, with optional pivoting to **Email Footprint**. |
 
 ### 2. Corporate & Brand Intelligence
 
 | Module | Description |
 | :--- | :--- |
-| **CNPJ Corporate (BR)** | Looks up Brazilian business registration and company status. |
-| **Corporate Identity** | Summarizes domain registration and email authentication records. |
-| **Admin Panel Search** | Reviews web administration exposure during an authorized assessment. |
-| **ORG Dorks Generator** | Helps organize search queries for a review of an organization's public information. |
-| **CMS & WAF Technology Inspector** | Summarizes visible web technologies and security headers. |
-| **Massive Complete Recon** | Brings assessment results together in a local HTML report. |
+| **CNPJ Corporate (BR)** | Retrieves Brazilian company federal status, share capital, and partners (QSA). |
+| **Corporate Identity** | Maps official RDAP ownership data and DMARC email authentication policies. |
+| **Admin Panel Search** | Probes for administrative login panels using built-in Quick and Complete wordlists during authorized assessments. |
+| **ORG Dorks Generator** | Interactive TTY selector for organization search dorks covering documents, configuration files, login portals, and subdomains. |
+| **CMS & WAF Technology Inspector** | Detects CMS platforms, WAF/CDN signatures, and HTTP security/OWASP headers. |
+| **Massive Complete Recon** | Automated OSINT pipeline that consolidates reconnaissance findings into a local HTML report server. |
 
 ### 3. Network & Infrastructure Reconnaissance
 
 | Module | Description |
 | :--- | :--- |
-| **Domain & Subdomains** | Summarizes DNS records and related hostnames for inventory review. |
-| **Shodan Host Recon** | Summarizes public infrastructure and service information. |
-| **IP Geolocation & ASN** | Looks up approximate IP geolocation and network ownership information. |
-| **BSSID / MAC Inspector** | Uses hardware address prefixes to identify manufacturers and summarize address properties. |
-| **Fast Web Vuln Scanner (VulnSpider)** | Temporarily disabled on `main`, even if the HUD still shows it as active. |
+| **Domain & Subdomains** | Maps DNS records (A, MX, NS, TXT/SPF) and discovers subdomains passively, with target selection and `y/N` pivoting to **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner**, and **Shodan Host Recon**. |
+| **Shodan Host Recon** | Enumerates open ports, services, and CPEs, checks vulnerability references, and supports optional active Nmap scanning. |
+| **IP Geolocation & ASN** | Extracts approximate geographic coordinates, ISP details, and BGP ASN information. |
+| **BSSID / MAC Inspector** | Identifies hardware vendors via OUI lookup and inspects MAC/BSSID address properties. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Performs CVE lookups, CORS misconfiguration checks, and exposure checks with `y/N` pivoting to **Shodan Host Recon** *(note: currently disabled on `main` even if shown in the HUD)*. |
 
 ### 4. Metadata & File Forensics
 
 | Module | Description |
 | :--- | :--- |
-| **File Metadata** | Reads embedded metadata from local files, such as image dimensions, software, device information, or GPS fields when present. |
+| **File Metadata** | Extracts embedded metadata from local files, including EXIF tags, author/software details, dimensions, and GPS coordinates when present. |
 
 ### 5. Utilities & Configuration
 
 | Utility | Description |
 | :--- | :--- |
-| **API Key Manager** | Manages optional credentials for supported integrations. |
+| **API Key Manager** | Manages optional third-party API credentials for supported integrations. |
 
 ---
 
