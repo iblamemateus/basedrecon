@@ -234,7 +234,7 @@ basedrecon (individual/email) > run
 | **Shodan Host Recon** | Enumerates open ports, services, and CPEs, checks vulnerability references, and supports optional active Nmap scanning. |
 | **IP Geolocation & ASN** | Extracts approximate geographic coordinates, ISP details, and BGP ASN information. |
 | **BSSID / MAC Inspector** | Identifies hardware vendors via OUI lookup and inspects MAC/BSSID address properties. |
-| **Fast Web Vuln Scanner (VulnSpider)** | Performs CVE lookups, CORS misconfiguration checks, and exposure checks with `y/N` pivoting to **Shodan Host Recon** *(note: currently disabled on `main` even if shown in the HUD)*. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Performs CVE lookups, CORS misconfiguration checks, and exposure checks with `y/N` pivoting to **Shodan Host Recon**. |
 
 ### 4. Metadata & File Forensics
 
