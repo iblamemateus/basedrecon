@@ -57,7 +57,7 @@ If ExifTool isn't available after setup, install it with your package manager. T
 
 ## Quick Module Guide
 
-The [`docs/` index](docs/README.md) lists the **Username Recon**, **IP Geolocation & ASN**, and **Shodan Host Recon** guides.
+The [`docs/` index](docs/README.md) lists some guides for a few available models
 
 - [Username Recon](docs/individual-username.md)
 - [IP Geolocation & ASN](docs/network-ip.md)
