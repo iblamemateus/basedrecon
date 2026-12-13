@@ -62,6 +62,9 @@ The [`docs/` index](docs/README.md) lists the **Username Recon**, **IP Geolocati
 - [Username Recon](docs/individual-username.md)
 - [IP Geolocation & ASN](docs/network-ip.md)
 - [Shodan Host](docs/network-shodan.md)
+- [CNPJ Corporate (BR)](docs/corporate-cnpj.md)
+- [Corporate Identity](docs/corporate-identity.md)
+
 ## Module Showcase
 
 The Visual HUD groups modules by category, so you can go straight to the tools you need.
