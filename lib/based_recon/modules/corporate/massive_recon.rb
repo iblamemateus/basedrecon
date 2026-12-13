@@ -42,13 +42,19 @@ class MassiveRecon
 
     puts "\e[90m    Resolved IP: #{ip || 'none'} | CNPJ (.br): #{cnpj || 'n/a'}\e[0m"
 
-    capture("Domain & Subdomains") { DomainRecon.new(@domain).run }        if defined?(DomainRecon)
-    capture("Web Inspector")       { WebInspector.new(@domain).run }       if defined?(WebInspector)
-    capture("Corporate Identity")  { CorporateIdentity.new(@domain).run }  if defined?(CorporateIdentity)
-    capture("CNPJ Corporate")      { CNPJRecon.new(cnpj).run }             if cnpj && defined?(CNPJRecon)
-    capture("IP Geolocation")      { IPGeolocate.new(ip).run }             if ip && defined?(IPGeolocate)
-    capture("Vuln & Exposure")     { VulnSpider.new(@domain).run }         if defined?(VulnSpider)
-    capture("Shodan Host Recon")   { ShodanHost.new(ip).run }              if ip && defined?(ShodanHost)
+    BasedRecon.massive_mode = true if defined?(BasedRecon)
+
+    begin
+      capture("Domain & Subdomains") { DomainRecon.new(@domain).run }        if defined?(DomainRecon)
+      capture("Web Inspector")       { WebInspector.new(@domain).run }       if defined?(WebInspector)
+      capture("Corporate Identity")  { CorporateIdentity.new(@domain).run }  if defined?(CorporateIdentity)
+      capture("CNPJ Corporate")      { CNPJRecon.new(cnpj).run }             if cnpj && defined?(CNPJRecon)
+      capture("IP Geolocation")      { IPGeolocate.new(ip).run }             if ip && defined?(IPGeolocate)
+      capture("Vuln & Exposure")     { VulnSpider.new(@domain).run }         if defined?(VulnSpider)
+      capture("Shodan Host Recon")   { ShodanHost.new(ip).run }              if ip && defined?(ShodanHost)
+    ensure
+      BasedRecon.massive_mode = false if defined?(BasedRecon)
+    end
 
     print_summary
     puts "\n\e[92m[+] Scan complete!\e[0m"

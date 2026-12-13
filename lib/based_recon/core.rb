@@ -2,13 +2,42 @@
 
 require "tty-prompt"
 require "socket"
-require "etc"
 
 Dir.glob(File.join(__dir__, "modules", "**", "*.rb")).sort.each do |file|
   require file
 end
 
 module BasedRecon
+  @massive_mode = false
+  @pivot_registry = {}
+
+  class << self
+    attr_accessor :massive_mode
+
+    def massive_mode?
+      !!massive_mode
+    end
+
+    def pivot_ran?(klass, target)
+      pivot_registry.key?(pivot_key(klass, target))
+    end
+
+    def mark_pivot_ran(klass, target)
+      pivot_registry[pivot_key(klass, target)] = true
+    end
+
+    private
+
+    def pivot_registry
+      @pivot_registry ||= {}
+    end
+
+    def pivot_key(klass, target)
+      host = target.to_s.strip.downcase.sub(%r{\Ahttps?://}, "").split("/").first.to_s.sub(/:\d+\z/, "")
+      "#{klass}|#{host}"
+    end
+  end
+
   class Core
     GREENS = [
       34, 40, 46, 46, 46, 46, 46,
@@ -33,7 +62,7 @@ module BasedRecon
           },
           {
             title: "Email Footprint",
-            desc: "Checks data breaches, Gravatar, GitHub, and PGP keys",
+            desc: "Checks MX records, holehe account hits, GitHub commits, and data breaches",
             class_name: "EmailFootprint",
             prompt: "target email"
           },
@@ -265,25 +294,16 @@ module BasedRecon
         PROMPT.ask(label) { |q| q.modify(:strip) }.to_s
       end
 
-      def detect_operator
-        raw = ENV["USER"] || ENV["USERNAME"] || (Etc.getlogin rescue nil) || "operator"
-        clean = raw.to_s.strip
-        clean = "operator" if clean.empty?
-        clean.length > 14 ? "#{clean[0, 11]}..." : clean
-      end
-
       def display_hud(engine_label)
-        operator = detect_operator
-        machine  = Socket.gethostname.to_s[0, 16]
-        local_ip = detect_local_ip
+        operator = %w[ANONYMOUS UNKNOWN BASED-HUMAN].sample
+        machine  = ["recon-host", "basedrecon host"].sample
         now      = Time.now.strftime("%d/%m/%Y %H:%M:%S")
 
         line1 = "\e[90mOPERATOR :\e[0m \e[97m#{operator.ljust(14)}\e[0m " \
-                "\e[90mHOST   :\e[0m \e[97m#{machine.ljust(16)}\e[0m " \
-                "\e[90mLOCAL IP :\e[0m \e[97m#{local_ip}\e[0m"
+                "      \e[90mHOST     :\e[0m \e[97m#{machine.ljust(16)}\e[0m " \
 
         line2 = "\e[90mDATE     :\e[0m \e[97m#{now.ljust(19)}\e[0m " \
-                "\e[90mENGINE :\e[0m \e[97m#{engine_label}\e[0m"
+                "\e[90mENGINE    :\e[0m \e[97m#{engine_label}\e[0m"
 
         width = [MIN_BOX_WIDTH, visible_length(line1), visible_length(line2)].max
 

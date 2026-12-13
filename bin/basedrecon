@@ -73,7 +73,7 @@ BasedRecon v#{VERSION} - Modular OSINT, attack surface mapping, and digital fore
 
       [1. Individual & Identity OSINT]
         individual/username     Multi-threaded profile enumeration across social platforms (UsernameFinder).
-        individual/email        Checks data breaches, Gravatar, GitHub, and public footprints (EmailFootprint).
+        individual/email        Checks MX records, holehe account hits, GitHub commits, and data breaches (EmailFootprint).
         individual/phone        Extracts carrier/region info, risk signals, and dorks (PhoneLookup).
         individual/github       Extracts profile, orgs, repos, gists, SSH keys, and commit emails (Github).
 

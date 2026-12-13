@@ -19,4 +19,27 @@ module UiFormat
   def pivot_divider
     puts "\n#{DIM}#{'─' * 62}#{RESET}"
   end
+
+  def interactive_input?
+    return false if defined?(BasedRecon) && BasedRecon.massive_mode?
+    return false if $stdin.nil? || $stdin.closed?
+    return true if $stdin.tty?
+
+    $stdin == STDIN && !$stdin.eof?
+  rescue IOError
+    return false
+  end
+
+  def pivot_already_ran?(class_name, target)
+    return false unless defined?(BasedRecon) && BasedRecon.respond_to?(:pivot_ran?)
+
+    BasedRecon.pivot_ran?(class_name, target)
+  end
+
+  def mark_pivot_ran(class_name, target)
+    return unless defined?(BasedRecon) && BasedRecon.respond_to?(:mark_pivot_ran)
+
+    BasedRecon.mark_pivot_ran(class_name, target)
+  end
 end
+

@@ -171,6 +171,11 @@ class DomainRecon
     puts hint("WebInspector = headers/WAF/CMS | VulnSpider = exposures/CORS/CVEs | ShodanHost = ports/services.")
 
     pivots.each do |p|
+      if pivot_already_ran?(p[:class_name], p[:target])
+        puts "#{DIM}[*] #{p[:label]} already ran for #{p[:target]}; skipping duplicate pivot.#{RESET}"
+        next
+      end
+
       print "#{YELLOW}[>]#{RESET} Pivot to #{p[:label]} (\e[97m#{p[:target]}#{RESET})? [y/N]: "
       $stdout.flush
       answer = $stdin.gets&.strip&.downcase
@@ -211,18 +216,10 @@ class DomainRecon
     klass = Object.const_get(class_name)
     puts "\n#{GREEN}[*]#{RESET} Pivoting to #{class_name} for: \e[1m#{target}#{RESET}\n"
     klass.new(target).run
+    mark_pivot_ran(class_name, target)
     pivot_divider
   rescue StandardError => error
     puts "\e[31m[-]#{RESET} #{critical_badge('PIVOT FAILED')} (#{class_name} -> #{target}): #{error.message}"
     pivot_divider
-  end
-
-  def interactive_input?
-    return false if $stdin.nil? || $stdin.closed?
-    return true if $stdin.tty?
-
-    $stdin == STDIN && !$stdin.eof?
-  rescue IOError
-    return false
   end
 end

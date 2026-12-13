@@ -1,84 +1,77 @@
 <div align="center">
-  <img src="basedrecon_logo.png" alt="Logo do BasedRecon" width="420" />
-
-  <h3>Toolkit Modular de OSINT, Mapeamento de Superfície de Ataque e Suíte de Forense Digital</h3>
-
+  <img src="basedrecon_logo.png" alt="Logo do BasedRecon" width="420">
+  <h3>Kit modular de OSINT, mapeamento de superfície de ataque e perícia digital</h3>
   <p>
-    <img src="https://img.shields.io/badge/Ruby-3.x-CC342D?style=flat-square&logo=ruby&logoColor=white" alt="Ruby" />
-    <img src="https://img.shields.io/badge/Version-1.0.2-00C853?style=flat-square" alt="Version" />
-    <img src="https://img.shields.io/badge/Modules-16%20OSINT%20%2F%20Forensics-1F2937?style=flat-square" alt="Modules" />
-    <img src="https://img.shields.io/badge/Interface-Visual%20HUD%20%2B%20BSRConsole-00C853?style=flat-square" alt="Interface" />
+    <img src="https://img.shields.io/badge/Ruby-3.x-CC342D?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby 3.x">
+    <img src="https://img.shields.io/badge/Version-1.0.2-00C853?style=flat-square" alt="Versão 1.0.2">
+    <img src="https://img.shields.io/badge/Modules-16%20OSINT%20%2F%20Forensics-1F2937?style=flat-square" alt="16 módulos de OSINT e perícia digital">
+    <img src="https://img.shields.io/badge/Interface-Visual%20HUD%20%2B%20BSRConsole-00C853?style=flat-square" alt="Visual HUD e BSRConsole">
   </p>
-
   <p>
-    <a href="README.md">🇺🇸 English</a>
-    |
+    <a href="README.md">🇺🇸 English</a> |
     <a href="README.pt-BR.md">🇧🇷 Português (BR)</a>
   </p>
 </div>
 
 ---
 
-## Visão Geral
+## Visão geral
 
-O **BasedRecon** é um toolkit de OSINT desenvolvido em Ruby para mapeamento de superfície de ataque e forense digital, criado para Red Teamers, analistas de ameaças e pesquisadores de segurança. Construído sobre uma arquitetura CLI leve, reúne **16 módulos especializados** em inteligência individual, reconhecimento corporativo, descoberta de rede/infraestrutura, inspeção web e forense de metadados de arquivos.
+**BasedRecon** é um kit de ferramentas de OSINT e perícia digital escrito em Ruby para analistas e pesquisadores de segurança. Seus **16 módulos** cobrem identidade, registros empresariais, infraestrutura de rede, inspeção web e metadados de arquivos locais.
 
-Ele pode ser operado por um **Menu Visual HUD** estruturado (padrão) ou alternado a qualquer momento para o **BSRConsole**, um shell interativo no estilo Metasploit. Em vez de depender de uma única técnica de reconhecimento, o BasedRecon combina múltiplas fontes de inteligência, bancos de dados públicos, mecanismos de busca, registros DNS e módulos de inspeção técnica para construir uma visão mais ampla dos seus alvos.
+Use o **Visual HUD** para navegar pelos menus ou abra o **BSRConsole** para usar a linha de comando interativa.
 
-## Relatórios HTML em Tempo Real
-
-O módulo Massive Complete Recon orquestra múltiplas operações de reconhecimento e gera um relatório HTML local e interativo com exportação para PDF (`127.0.0.1:4444`).
-
+<!-- HUD principal: use o nome do novo print com apelidos na tela e sem IP local e, em seguida, descomente este bloco.
 <p align="center">
-  <img src="images/report.png" alt="Relatório HTML do BasedRecon" width="100%">
+  <img src="images/MAIN-HUD-FILENAME.png" alt="Visual HUD do BasedRecon com o menu principal" width="880">
 </p>
+-->
 
-## Demonstração dos Módulos
+## Relatórios HTML interativos
 
+O **Massive Complete Recon** pode exibir resultados em um relatório HTML interativo com exportação para PDF. O servidor do relatório roda localmente em `127.0.0.1:4444`.
+
+<!-- Descomente após trocar o print atual do relatório por uma demonstração com dados fictícios ou sem informações sensíveis.
+<p align="center">
+  <img src="images/report.png" alt="Relatório HTML local do BasedRecon com dados de demonstração" width="880">
+</p>
+-->
+
+## Galeria de módulos
+
+O Visual HUD agrupa os módulos por categoria para você ir direto às ferramentas de que precisa.
+
+<!-- Coloque apenas os novos prints, sem dados de terceiros nem informações sensíveis, em images/readme/ e envie os PNGs no mesmo commit dos dois READMEs. -->
 <table align="center">
   <tr>
-    <td align="center" width="50%">
-      <img src="images/example01.png" alt="OSINT Individual" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <img src="images/example02.png" alt="Reconhecimento Corporativo" width="100%">
-    </td>
+    <td align="center" width="50%"><img src="images/example01.png" alt="Print 1 da galeria do BasedRecon" width="440"></td>
+    <td align="center" width="50%"><img src="images/example02.png" alt="Print 2 da galeria do BasedRecon" width="440"></td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="images/example03.png" alt="Reconhecimento de Rede" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <img src="images/example04.png" alt="Módulo de Recon" width="100%">
-    </td>
+    <td align="center" width="50%"><img src="images/example03.png" alt="Print 3 da galeria do BasedRecon" width="440"></td>
+    <td align="center" width="50%"><img src="images/example04.png" alt="Print 4 da galeria do BasedRecon" width="440"></td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="images/example05.png" alt="Módulo de Recon" width="100%">
-    </td>
-    <td align="center" width="50%">
-      <img src="images/example06.png" alt="Módulo de Recon" width="100%">
-    </td>
+    <td align="center" width="50%"><img src="images/example05.png" alt="Print 5 da galeria do BasedRecon" width="440"></td>
+    <td align="center" width="50%"><img src="images/example06.png" alt="Print 6 da galeria do BasedRecon" width="440"></td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="images/example07.png" alt="Módulo de Recon" width="50%">
-    </td>
+    <td align="center" width="50%"><img src="images/example07.png" alt="Print 7 da galeria do BasedRecon" width="440"></td>
+    <td align="center" width="50%"><img src="images/example08.png" alt="Print 8 da galeria do BasedRecon" width="440"></td>
   </tr>
 </table>
 
 ---
 
-## Instalação e Dependências
+## Instalação e dependências
 
-### Requisitos Básicos
+### Requisitos básicos
 
-* **Ruby** `>= 3.0`
-* **Bundler** (`gem install bundler`)
-* Ambiente **Linux, macOS ou Windows**
-* **Conexão com a internet** para os módulos de reconhecimento online
+- **Ruby** 3.0 ou posterior e **Bundler** (`gem install bundler`)
+- **Linux**, **macOS** ou **Windows**
+- Conexão com a internet para a instalação e para os recursos que consultam fontes online
 
-### Setup
+### Instalação
 
 ```bash
 git clone https://github.com/iblamemateus/basedrecon.git
@@ -86,255 +79,139 @@ cd basedrecon
 ruby install.rb
 ```
 
-```text
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-+                                                                      +
-+  BasedRecon Install Dependencies                                     +
-+  Operational System: Windows                                         +
-+  Checking and installing missing dependencies.                       +
-+  Recommended Linux distributions:                                    +
-+      - Kali Linux                                                    +
-+      - Parrot Security OS                                            +
-+      - BlackArch Linux                                               +
-+      - Ubuntu                                                        +
-+                                                                      +
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-[*] Checking Ruby dependencies...
-```
-
-### Dependências Externas
-
-O BasedRecon funciona de cara para a maioria das verificações passivas de OSINT, mas instalar as ferramentas abaixo libera todo o potencial de forense e reconhecimento ativo:
+### Dependências externas
 
 | Dependência | Finalidade |
 | :--- | :--- |
-| **`exiftool`** | Necessário para o módulo de forense **File Metadata** (`forensics/metadata`) extrair dados EXIF, de autor, dispositivo e GPS |
-| **`nmap`** | Habilita hooks opcionais de varredura ativa de portas e serviços dentro do **Shodan Host Recon** (`network/shodan`) |
-| **`holehe`** | Verifica se um endereço de e-mail está registrado em mais de 120 sites e serviços online, sem enviar notificações para o e-mail alvo (`individual/email`) |
-| **Aviso** | O arquivo de instalação `install.rb` instala as dependências por padrão. No entanto, em caso de divergências, é necessária a instalação manual (não obrigatória, mas recomendada). |
+| `exiftool` | Lê metadados de arquivos locais compatíveis no módulo **File Metadata**. |
+| `nmap` | Integração opcional para inspeção de rede. |
+| `holehe` | Integração opcional para o módulo Email Footprint. Um resultado isolado não confirma quem é o dono de uma conta nem se ela é usada. |
 
-Instalação rápida das ferramentas externas:
-
-* **Debian / Ubuntu / Kali:** `sudo apt update && sudo apt install -y libimage-exiftool-perl nmap`
-* **Arch Linux:** `sudo pacman -S perl-image-exiftool nmap`
-* **macOS (Homebrew):** `brew install exiftool nmap`
-* **Windows (Winget):** `winget install OliverBetz.ExifTool Insecure.Nmap`
+Se o ExifTool não estiver disponível após a instalação, instale-o pelo gerenciador de pacotes. O pacote se chama `libimage-exiftool-perl` no Debian e no Ubuntu, `perl-image-exiftool` no Arch, `exiftool` no Homebrew e `OliverBetz.ExifTool` no WinGet.
 
 ---
 
 ## Módulos
 
-### 1. OSINT Individual e de Identidade
-
-Ferramentas para descobrir informações publicamente disponíveis associadas a indivíduos e identidades digitais.
+### 1. OSINT de pessoas e perfis
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **Username Recon** | Busca em mais de 70 grandes redes sociais e plataformas online para identificar perfis associados a um nome de usuário. Ao encontrar um perfil, oferece pivôs interativos `y/N` para o **GitHub Leaker** e o **Email Footprint** para continuar investigando a partir da mesma identidade. |
-| **Email Footprint** | Verifica vazamentos de dados conhecidos com Password Level, perfis no Gravatar, associações no GitHub e servidores públicos de chaves PGP. |
-| **Phone Lookup** | Extrai informações de operadora e região, avalia indicadores de VoIP/número descartável, consulta bancos públicos de spam e gera Google Dorks direcionados. |
-| **GitHub Leaker** | Analisa eventos públicos de push no GitHub para extrair identidades de autores de commits e endereços de e-mail dos metadados, com pivô `y/N` para o **Email Footprint** quando um endereço aparece. |
+| **Username Recon** | Procura nomes de usuário iguais em plataformas públicas. Uma coincidência não confirma que dois perfis pertencem à mesma pessoa. |
+| **Email Footprint** | Resume indícios de fontes públicas e notificações de vazamentos. Os resultados podem estar incompletos ou incorretos. |
+| **Phone Lookup** | Resume informações públicas sobre números de telefone, operadoras e regiões. |
+| **GitHub Leaker** | Examina metadados de autoria em atividades públicas do GitHub. |
 
-### 2. Inteligência Corporativa e de Marca
-
-Reconhecimento corporativo focado em identidade organizacional, descoberta de infraestrutura e informações empresariais publicamente disponíveis.
+### 2. Inteligência sobre empresas e marcas
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **CNPJ Corporate (BR)** | Obtém informações de registro de empresas brasileiras, situação federal, capital social e o Quadro de Sócios e Administradores (QSA). |
-| **Corporate Identity** | Obtém informações oficiais de registro via RDAP e analisa políticas DMARC para avaliar as configurações de autenticação de e-mail. |
-| **Admin Panel Search** | Procura interfaces administrativas em sites usando duas wordlists embutidas: Quick e Complete. |
-| **ORG Dorks Generator** | Gerador interativo de Google Dorks baseado em TTY, com consultas especializadas para documentos públicos, arquivos de configuração, portais de autenticação, documentação de API, listagens de diretórios e mais. |
-| **CMS & WAF Technology Inspector** | Identifica tecnologias de CMS, assinaturas de WAF/CDN e headers de segurança HTTP relacionados à OWASP que estejam faltando, com pivô `y/N` para o **Fast Web Vuln Scanner**. |
-| **Massive Complete Recon** | Pipeline automatizado de reconhecimento combinando múltiplas verificações de OSINT e infraestrutura, com um servidor local de relatório HTML rodando em Puma. |
+| **CNPJ Corporate (BR)** | Consulta dados cadastrais e a situação de empresas brasileiras. |
+| **Corporate Identity** | Resume registros de domínios e de autenticação de e-mail. |
+| **Admin Panel Search** | Verifica a exposição de painéis administrativos na web durante uma avaliação autorizada. |
+| **ORG Dorks Generator** | Ajuda a organizar consultas para analisar informações públicas sobre uma organização. |
+| **CMS & WAF Technology Inspector** | Resume as tecnologias web identificáveis e os cabeçalhos de segurança. |
+| **Massive Complete Recon** | Reúne os resultados da avaliação em um relatório HTML local. |
 
-### 3. Reconhecimento de Rede e Infraestrutura
-
-Descoberta de rede e inteligência de infraestrutura para mapear domínios, identificar serviços expostos e analisar informações relacionadas à rede.
+### 3. Reconhecimento de rede e infraestrutura
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **Domain & Subdomains** | Mapeia registros DNS (A, MX, NS, TXT/SPF) e realiza descoberta passiva de subdomínios via Certificate Transparency e fontes externas de descoberta. Quando vários alvos aparecem, você seleciona um entre o domínio principal e os subdomínios descobertos, e então faz pivô com prompts `y/N` para o **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner** e **Shodan Host Recon**. |
-| **Shodan Host Recon** | Enumera portas abertas, identifica serviços e CPEs, consulta referências de vulnerabilidades pelo Shodan InternetDB e oferece um fluxo opcional de varredura ativa com Nmap. |
-| **IP Geolocation & ASN** | Obtém informações de geolocalização de IP, detalhes do provedor, coordenadas geográficas e informações de ASN BGP. |
-| **BSSID / MAC Inspector** | Analisa endereços BSSID/MAC para identificar fabricantes de hardware via consulta OUI e inspecionar propriedades do endereço. |
-| **Fast Web Vuln Scanner** | Realiza consultas rápidas de CVEs e verifica possíveis configurações incorretas de CORS e exposição de recursos web críticos, com pivô `y/N` para o **Shodan Host Recon**. |
+| **Domain & Subdomains** | Resume registros DNS e nomes de hosts relacionados para revisão de inventário. |
+| **Shodan Host Recon** | Resume informações públicas sobre infraestrutura e serviços. |
+| **IP Geolocation & ASN** | Consulta a localização aproximada de endereços IP e informações sobre quem administra a rede. |
+| **BSSID / MAC Inspector** | Usa prefixos de endereços de hardware para identificar fabricantes e resumir características dos endereços. |
+| **Fast Web Vuln Scanner** | Sinaliza possíveis problemas de segurança na web para revisão. Os resultados exigem validação independente. |
 
-### 4. Metadados e Forense de Arquivos
-
-Análise de arquivos locais para extrair informações que podem não estar imediatamente visíveis para o usuário.
+### 4. Metadados e perícia de arquivos
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **File Metadata** | Extrai metadados EXIF, informações de autor, assinaturas de software, detalhes do dispositivo e coordenadas GPS embutidas de arquivos locais suportados. |
+| **File Metadata** | Lê metadados embutidos em arquivos locais, como dimensões da imagem, software, dados do dispositivo ou campos de GPS, quando disponíveis. |
 
-### 5. Utilitários e Configuração
+### 5. Utilitários e configuração
 
-| Módulo | Descrição |
+| Utilitário | Descrição |
 | :--- | :--- |
-| **API Key Manager** | Gerencia credenciais opcionais de APIs de terceiros, incluindo a integração com a API do Shodan. |
+| **API Key Manager** | Gerencia credenciais opcionais para as integrações compatíveis. |
 
 ---
 
-## Documentação dos Módulos
+## Documentação dos módulos
 
-Documentação curta por módulo, cobrindo finalidade, entradas, exemplo de saída e
-quaisquer chaves de API necessárias, em [`docs/`](docs/README.md). Cobertos até agora:
-
-- [Username Recon](docs/individual-username.md)
-- [IP Geolocation & ASN](docs/network-ip.md)
-- [Shodan Host Recon](docs/network-shodan.md)
-
----
+Consulte [`docs/`](docs/README.md) para ver notas sobre os módulos, entradas compatíveis e detalhes de configuração.
 
 ## Uso
 
-### Modo Visual HUD (Padrão)
+### Modo Visual HUD (padrão)
 
 ```bash
 ruby bin/basedrecon
 ```
 
-> **Dica:** Chaves opcionais de APIs de terceiros (como a do Shodan) podem ser configuradas diretamente pelo **API Key Manager** dentro do menu Visual HUD.
-
-### Flags da CLI
-
-| Flag | Descrição |
+| Opção | Descrição |
 | :--- | :--- |
-| *(nenhuma)* | Abre o **Menu Visual HUD** interativo |
-| `-c`, `--console` | Abre o **Console Interativo (`BSRConsole`)** |
-| `-h`, `--help` | Exibe a ajuda de uso e a visão geral dos módulos |
-| `-v`, `--version` | Exibe a versão atual |
+| *(nenhuma)* | Abre o Visual HUD. |
+| `-c`, `--console` | Abre o BSRConsole. |
+| `-h`, `--help` | Mostra a ajuda de uso. |
+| `-v`, `--version` | Exibe a versão atual. |
+
+### Exemplo: inspecionar uma imagem local
+
+1. Crie uma imagem em branco ou use uma foto sua e salve uma cópia como `demo.png` na pasta do projeto.
+2. Abra o Visual HUD e selecione **Metadata & File Forensics**, depois **File Metadata**.
+3. Digite `./demo.png`. Confira quais campos aparecem. Uma imagem de demonstração pode mostrar seu formato e suas dimensões sem conter dados de GPS.
+
+Um arquivo pode conter datas, nomes de dispositivos ou coordenadas de GPS que não aparecem na imagem. Revise a saída antes de compartilhá-la.
 
 ---
 
-## Console Interativo (`BSRConsole`)
+## Console interativo (`BSRConsole`)
 
-Para fluxos de trabalho mais rápidos e pivôs ágeis entre módulos, o BasedRecon inclui o **BSRConsole**, um shell interativo leve no estilo Metasploit. Seu `TARGET` persiste ao trocar de módulo, permitindo encadear múltiplas verificações de OSINT sem redigitar as entradas, e você pode voltar para o Visual HUD a qualquer momento com `run menu`.
+O **BSRConsole** é um shell leve para navegar pelas ferramentas no terminal. O formato de saída é o mesmo em todos os módulos, dá contexto aos resultados e diferencia avisos de erros.
 
-<table align="center">
-  <tr>
-    <td align="center" width="33%">
-      <img src="images/console01.png" alt="BSRConsole" width="100%">
-    </td>
-    <td align="center" width="33%">
-      <img src="images/console02.png" alt="BSRConsole" width="100%">
-    </td>
-    <td align="center" width="33%">
-      <img src="images/console03.png" alt="BSRConsole" width="100%">
-    </td>
-  </tr>
-</table>
+<!-- Use apenas os novos prints do console em images/readme/. Não reutilize os prints antigos. -->
+<p align="center">
+  <img src="images/console01.png" alt="Print 1 do BSRConsole" width="880">
+</p>
 
-### Como Iniciar
+<p align="center">
+  <img src="images/console02.png" alt="Print 2 do BSRConsole" width="880">
+</p>
+
+<p align="center">
+  <img src="images/console03.png" alt="Console interativo do BasedRecon com um exemplo do Email Footprint" width="880">
+</p>
+
+### Como abrir
 
 ```bash
 ruby bin/basedrecon --console
 ```
 
-### Pivôs entre Módulos e Clareza na Saída
-
-O reconhecimento raramente para em um único módulo. O BasedRecon suporta **encadeamento interativo de módulos**: quando um módulo termina e existe um próximo passo natural, ele pergunta antes de seguir. Todo pivô é um prompt `y/N`, então nada roda sem a sua aprovação:
-
-- **Username Recon** faz pivô para o **GitHub Leaker** e o **Email Footprint** quando um perfil ou endereço aparece.
-- **Domain & Subdomains** termina com uma **seleção de alvo** entre o domínio principal e cada subdomínio descoberto, e então oferece pivô do alvo selecionado para o **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner** (com o alvo reescrito para uma URL `https://` completa) e **Shodan Host Recon**.
-
-A clareza da saída fica por conta do **`UiFormat`**, a camada de formatação compartilhada entre os módulos. Ela mantém os resultados legíveis em execuções longas com duas regras: dicas explicativas concisas exibidas sob descobertas e seções importantes, para que um valor bruto nunca fique sem contexto, e destaque em alto contraste reservado para descobertas críticas ou erros, para que o que importa salte aos olhos no momento em que aparece.
-
-### Exemplo: Pivô a partir de Domínio
-
-```text
-basedrecon (network) [target domain (e.g. company.com)]> juice-shop.herokuapp.com
-
-[*] Starting Domain Recon for: juice-shop.herokuapp.com
-    ↳ Enumerates core DNS records and passive subdomains before pivoting into web/network modules.
-
-[1/2] - DNS RECORDS
-    ↳ Network baseline: shows where the host resolves along with mail and security policies.
-[+] IPv4 (A)     : 75.2.17.243, 166.117.24.213, 166.117.220.134, 166.117.223.131
-    ↳ Primary IPv4 addresses; multiple IPs often indicate a CDN, load balancer, or Anycast.
-
-[2/2] - SUBDOMAINS
-    ↳ Subdomains gathered from passive sources (crt.sh and HackerTarget); useful secondary targets.
-[!] No subdomains found (all sources responded).
-
-[?] Pivot options available for juice-shop.herokuapp.com:
-    ↳ WebInspector = headers/WAF/CMS | VulnSpider = exposures/CORS/CVEs | ShodanHost = ports/services.
-[>] Pivot to WebInspector (juice-shop.herokuapp.com)? [y/N]: y
-
-[*] Pivoting to WebInspector for: juice-shop.herokuapp.com
-
-[*] Inspecting https://juice-shop.herokuapp.com...
-
-[1/3] WAF Detection
-[-] No known WAF detected.
-
-[2/3] CMS Detection
-[*] Detecting CMS for https://juice-shop.herokuapp.com:
-[-] Unknown CMS.
-
-[3/3] OWASP Headers
-[*] Checking OWASP Security Headers for https://juice-shop.herokuapp.com:
-[-] Strict-Transport-Security : Missing
-[-] Content-Security-Policy : Missing
-[+] X-Frame-Options : SAMEORIGIN
-[+] X-Content-Type-Options : nosniff
-[-] Referrer-Policy : Missing
-[+] Permissions-Policy : payment=(self)
-[!] Info Leak (server) : Heroku
-
-──────────────────────────────────────────────────────────────
-[>] Pivot to VulnSpider (https://juice-shop.herokuapp.com)? [y/N]: y
-
-[*] Pivoting to VulnSpider for: https://juice-shop.herokuapp.com
-
-[RAPID VULN MODE] Launching targeted exposure & CVE checks on juice-shop.herokuapp.com...
-
-[1/3] - SOFTWARE FINGERPRINT & CVE LOOKUP
-[+] Server Header   : Heroku
-[+] X-Powered-By    : Hidden
-
-[2/3] - CRITICAL FILE & ENDPOINT EXPOSURE
-[!] [INFO] Security Policy Disclosure  : https://juice-shop.herokuapp.com/.well-known/security.txt
-
-[3/3] - CORS MISCONFIGURATION CHECK
-[!] PERMISSIVE CORS    : Access-Control-Allow-Origin is set to wildcard (*)
-
-──────────────────────────────────────────────────────────────
-[>] Pivot to ShodanHost (juice-shop.herokuapp.com)? [y/N]: n
---------------------------------------------------
-```
-
-### Comandos do Console
+### Navegação no console
 
 | Comando | Descrição |
 | :--- | :--- |
-| `modules` | Lista todos os 16 módulos de OSINT e forense com seus números de índice |
-| `use <path \| #>` | Carrega um módulo pelo caminho (ex.: `individual/github`) ou pelo índice (ex.: `use 4`) |
-| `set TARGET <valor>` | Define o valor do alvo (mantido entre trocas de módulo) |
-| `options` | Exibe o módulo carregado, o `TARGET` atual e o formato de entrada esperado |
-| `run` / `exploit` | Executa o módulo ativo |
-| `run menu` / `menu` | Abre o Menu Visual HUD |
-| `back` | Descarrega o módulo ativo |
-| `clear` | Limpa a tela do terminal |
-| `exit` / `quit` | Sai do BasedRecon |
+| `modules` | Lista os módulos disponíveis. |
+| `options` | Mostra os dados de entrada do módulo selecionado. |
+| `menu` | Volta ao Visual HUD. |
+| `back` | Sai do módulo selecionado. |
+| `clear` | Limpa a tela do terminal. |
+| `exit` / `quit` | Fecha o BasedRecon. |
 
 ---
 
-## Aviso Legal
+## Aviso legal
 
-O BasedRecon é desenvolvido estritamente para **fins educacionais, avaliações de segurança autorizadas e pesquisa defensiva**. O desenvolvedor não assume nenhuma responsabilidade por uso indevido, danos ou violações de privacidade resultantes do uso desta ferramenta. Você é o único responsável pelas suas próprias ações e concorda em operar dentro dos limites legais aplicáveis.
-
----
+O BasedRecon se destina a **fins educacionais, avaliações de segurança autorizadas e pesquisa defensiva**. Trabalhe apenas com arquivos e sistemas que você possui ou tem autorização para avaliar. Confira os resultados antes de tirar conclusões e remova informações pessoais antes de compartilhar prints ou relatórios. Você é responsável pelo uso da ferramenta e pelo cumprimento das leis aplicáveis.
 
 ## Autor
 
 <div align="center">
-  <br>
   <p>
-    <code>Autor <b><a href="https://github.com/iblamemateus">Matheus Vasconcelos</a></b> (@iblamemateus)</code><br>
+    <code>Autor: <b><a href="https://github.com/iblamemateus">Matheus Vasconcelos</a></b> (@iblamemateus)</code><br>
     <code>IG: <b><a href="https://www.instagram.com/teusmann/">@teusmann</a></b></code>
   </p>
-  <sub>Beyond the Surface. Into the Intelligence.</sub>
+  <sub>Além da superfície. A fundo na inteligência.</sub>
 </div>

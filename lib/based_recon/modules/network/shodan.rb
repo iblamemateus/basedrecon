@@ -51,13 +51,18 @@ class ShodanHost
       puts "\n\e[90m[!] Tip: Set a Shodan API Key in 'API KEY MANAGER' to unlock ISP, Geo-IP & Service Banners.\e[0m"
     end
     puts "\n"
-    if @prompt.yes?("\e[93m[?]\e[0m Run active service probe on target host?", default: false)
+    if !massive_mode? && @prompt.yes?("\e[93m[?]\e[0m Run active service probe on target host?", default: false)
       detected_ports = internetdb_data ? internetdb_data["ports"] : nil
       run_active_scan(ip, detected_ports)
     end
   end
 
   private
+
+  def massive_mode?
+    defined?(BasedRecon) && BasedRecon.massive_mode?
+  end
+
   def ipv4?(value)
     IPAddr.new(value).ipv4?
   rescue IPAddr::Error
@@ -73,6 +78,9 @@ class ShodanHost
       puts "\e[31m[-]\e[0m Could not resolve '#{host}' to an IPv4 address."
       return nil
     elsif ips.size == 1
+      puts "\e[92m[+]\e[0m Resolved to: #{ips.first}"
+      ips.first
+    elsif massive_mode?
       puts "\e[92m[+]\e[0m Resolved to: #{ips.first}"
       ips.first
     else
