@@ -114,49 +114,47 @@ ruby bin/basedrecon --console
 O **Massive Complete Recon** pode exibir resultados em um relatório HTML interativo com exportação para PDF. O servidor do relatório roda localmente em `127.0.0.1:4444`.
 
 ## Módulos
-
-### 1. OSINT de pessoas e perfis
-
-| Módulo | Descrição |
-| :--- | :--- |
-| **Username Recon** | Procura nomes de usuário iguais em plataformas públicas. Uma coincidência não confirma que dois perfis pertencem à mesma pessoa. |
-| **Email Footprint** | Resume indícios de fontes públicas e notificações de vazamentos. Os resultados podem estar incompletos ou incorretos. |
-| **Phone Lookup** | Resume informações públicas sobre números de telefone, operadoras e regiões. |
-| **GitHub Leaker** | Examina metadados de autoria em atividades públicas do GitHub. |
-
-### 2. Inteligência sobre empresas e marcas
+### 1. OSINT de Pessoas e Identidade
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **CNPJ Corporate (BR)** | Consulta dados cadastrais e a situação de empresas brasileiras. |
-| **Corporate Identity** | Resume registros de domínios e de autenticação de e-mail. |
-| **Admin Panel Search** | Verifica a exposição de painéis administrativos na web durante uma avaliação autorizada. |
-| **ORG Dorks Generator** | Ajuda a organizar consultas para analisar informações públicas sobre uma organização. |
-| **CMS & WAF Technology Inspector** | Resume as tecnologias web identificáveis e os cabeçalhos de segurança. |
-| **Massive Complete Recon** | Reúne os resultados da avaliação em um relatório HTML local. |
+| **Username Recon** | Busca um nome de usuário em mais de 70 redes sociais e plataformas online, com pivoting interativo (`y/N`) para o **GitHub Leaker** quando um perfil do GitHub é encontrado. A coincidência por si só não confirma que dois perfis pertencem à mesma pessoa. |
+| **Email Footprint** | Verifica registros MX, contas vinculadas via `holehe`, vazamentos em commits do GitHub e bases conhecidas de vazamento de dados. |
+| **Phone Lookup** | Extrai informações de operadora e região, avalia indicadores de VoIP/números descartáveis, consulta bases públicas de spam e gera dorks direcionadas. |
+| **GitHub Leaker** | Extrai nomes reais de autores e e-mails expostos em eventos públicos de push no GitHub, com pivoting opcional para o **Email Footprint**. |
 
-### 3. Reconhecimento de rede e infraestrutura
+### 2. Inteligência Corporativa e de Marcas
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **Domain & Subdomains** | Resume registros DNS e nomes de hosts relacionados para revisão de inventário. |
-| **Shodan Host Recon** | Resume informações públicas sobre infraestrutura e serviços. |
-| **IP Geolocation & ASN** | Consulta a localização aproximada de endereços IP e informações sobre quem administra a rede. |
-| **BSSID / MAC Inspector** | Usa prefixos de endereços de hardware para identificar fabricantes e resumir características dos endereços. |
-| **Fast Web Vuln Scanner (VulnSpider)** | Temporariamente desativado na `main`, mesmo que o HUD ainda o mostre como ativo. |
+| **CNPJ Corporate (BR)** | Consulta dados cadastrais de empresas brasileiras, situação federal, capital social e o Quadro de Sócios e Administradores (QSA). |
+| **Corporate Identity** | Mapeia registros oficiais de propriedade via RDAP e analisa políticas DMARC de autenticação de e-mail. |
+| **Admin Panel Search** | Busca interfaces administrativas na web utilizando duas wordlists integradas (*Quick* e *Complete*) durante avaliações autorizadas. |
+| **ORG Dorks Generator** | Seletor interativo via TTY para gerar Google Dorks direcionadas a documentos, arquivos de configuração, portais de login e subdomínios de uma organização. |
+| **CMS & WAF Technology Inspector** | Detecta tecnologias CMS, assinaturas de WAF/CDN e cabeçalhos de segurança HTTP relacionados ao OWASP. |
+| **Massive Complete Recon** | Pipeline automatizado de OSINT que consolida os resultados do reconhecimento em um relatório HTML local interativo. |
 
-### 4. Metadados e perícia de arquivos
+### 3. Reconhecimento de Rede e Infraestrutura
 
 | Módulo | Descrição |
 | :--- | :--- |
-| **File Metadata** | Lê metadados embutidos em arquivos locais, como dimensões da imagem, software, dados do dispositivo ou campos de GPS, quando disponíveis. |
+| **Domain & Subdomains** | Mapeia registros DNS (A, MX, NS, TXT/SPF) e descobre subdomínios passivamente, com seleção de alvos e pivoting interativo (`y/N`) para **CMS & WAF Technology Inspector**, **Fast Web Vuln Scanner** e **Shodan Host Recon**. |
+| **Shodan Host Recon** | Enumera portas abertas, serviços e CPEs, consulta referências de vulnerabilidades via Shodan InternetDB e oferece varredura ativa opcional com Nmap. |
+| **IP Geolocation & ASN** | Extrai coordenadas geográficas aproximadas, detalhes de provedor (ISP) e informações de BGP ASN. |
+| **BSSID / MAC Inspector** | Identifica fabricantes de hardware por consulta OUI e inspeciona propriedades de endereços MAC/BSSID. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Realiza fingerprinting de servidor, consultas de CVEs e verificação de falhas de CORS com pivoting interativo (`y/N`) para o **Shodan Host Recon** *(temporariamente desativado na `main`, mesmo aparecendo no HUD)*. |
 
-### 5. Utilitários e configuração
+### 4. Metadados e Perícia de Arquivos
+
+| Módulo | Descrição |
+| :--- | :--- |
+| **File Metadata** | Extrai metadados embutidos em arquivos locais, incluindo tags EXIF, autor, software, detalhes do dispositivo e coordenadas GPS quando presentes. |
+
+### 5. Utilitários e Configuração
 
 | Utilitário | Descrição |
 | :--- | :--- |
-| **API Key Manager** | Gerencia credenciais opcionais para as integrações compatíveis. |
-
+| **API Key Manager** | Gerencia credenciais opcionais de APIs de terceiros para as integrações compatíveis. |
 ---
 
 ## Documentação dos módulos
@@ -180,7 +178,7 @@ ruby bin/basedrecon
 
 ## Aviso legal
 
-O BasedRecon se destina a **fins educacionais, avaliações de segurança autorizadas e pesquisa defensiva**. Trabalhe apenas com arquivos e sistemas que você possui ou tem autorização para avaliar. Confira os resultados antes de tirar conclusões e remova informações pessoais antes de compartilhar prints ou relatórios. Você é responsável pelo uso da ferramenta e pelo cumprimento das leis aplicáveis.
+O BasedRecon se destina a **fins educacionais, avaliações de segurança autorizadas e pesquisa defensiva**. Trabalhe apenas com arquivos e sistemas que você possui ou tem autorização para avaliar. Confira os resultados antes de tirar conclusões e remova informações pessoais antes de compartilhar prints ou relatórios. Você é responsável pelo uso da ferramenta e pelo cumprimento das leis aplicáveis (é sério.)
 
 ## Autor
 
@@ -189,7 +187,6 @@ O BasedRecon se destina a **fins educacionais, avaliações de segurança autori
     <code>Autor: <b><a href="https://github.com/iblamemateus">Matheus Vasconcelos</a></b> (@iblamemateus)</code><br>
     <code>IG: <b><a href="https://www.instagram.com/teusmann/">@teusmann</a></b></code>
   </p>
-  <sub>Além da superfície. A fundo na inteligência.</sub>
 </div>
 
 [Licença MIT](LICENSE)
