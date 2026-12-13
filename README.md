@@ -52,7 +52,6 @@ The Visual HUD groups modules by category, so you can go straight to the tools y
     <td align="center" width="50%"><img src="images/example04.png" alt="BasedRecon gallery screenshot 4" width="440"></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="images/example05.png" alt="BasedRecon gallery screenshot 5" width="440"></td>
     <td align="center" width="50%"><img src="images/example06.png" alt="BasedRecon gallery screenshot 6" width="440"></td>
   </tr>
   <tr>
