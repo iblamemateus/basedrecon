@@ -68,11 +68,6 @@ O Visual HUD agrupa os módulos por categoria para você ir direto às ferrament
   </tr>
   <tr>
     <td align="center" width="50%"><a href="images/example05.png"><img src="images/example05.png" alt="Print 5 da galeria do BasedRecon" width="440"></a></td>
-    <td align="center" width="50%"><a href="images/example06.png"><img src="images/example06.png" alt="Print 6 da galeria do BasedRecon" width="440"></a></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="images/example07.png"><img src="images/example07.png" alt="Print 7 da galeria do BasedRecon" width="440"></a></td>
-    <td align="center" width="50%"><a href="images/example08.png"><img src="images/example08.png" alt="Menu de rede e infraestrutura do BasedRecon" width="440"></a></td>
   </tr>
 </table>
 
@@ -143,6 +138,12 @@ O **Massive Complete Recon** pode exibir resultados em um relatório HTML intera
 | **IP Geolocation & ASN** | Extrai coordenadas geográficas aproximadas, detalhes de provedor (ISP) e informações de BGP ASN. |
 | **BSSID / MAC Inspector** | Identifica fabricantes de hardware por consulta OUI e inspeciona propriedades de endereços MAC/BSSID. |
 | **Fast Web Vuln Scanner (VulnSpider)** | Realiza fingerprinting de servidor, consultas de CVEs e verificação de falhas de CORS com pivoting interativo (`y/N`) para o **Shodan Host Recon** *(em breve mais vulnerabilidades web a serem implementadas)*. |
+=======
+| **Domain & Subdomains** | Resume registros DNS e nomes de hosts relacionados para revisão de inventário. |
+| **Shodan Host Recon** | Resume informações públicas sobre infraestrutura e serviços. |
+| **IP Geolocation & ASN** | Consulta a localização aproximada de endereços IP e informações sobre quem administra a rede. |
+| **BSSID / MAC Inspector** | Usa prefixos de endereços de hardware para identificar fabricantes e resumir características dos endereços. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Server fingerprint, CVE lookup e checador de CORS |
 
 ### 4. Metadados e Perícia de Arquivos
 

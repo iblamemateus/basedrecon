@@ -1,23 +1,26 @@
-             _oo##'9MMHb':'-,o_
-          .oH":HH$' ""'  "' -\7*R&o_
-       .oHMMMHMH#9:          "\bMMMMHo.
-      dMMMMMM*""'`'           .oHM"H9MM?.
-    ,MMMMMM'                   "HLbd<|?&H\
-   JMMH#H'                     |MMMMM#b>bHb
-  :MH  ."\                   `|MMMMMMMMMMMM&
- .:M:d-"|:b..                 9MMMMMMMMMMMMM+
-:  "*H|      -                &MMMMMMMMMMMMMH:    Behind every corporation
-.    `LvdHH#d?                `?MMMMMMMMMMMMMb  lies a global web of public truths waiting to be found.
-:      iMMMMMMH#b               `"*"'"#HMMMMMM  Open your eyes and hack the planet.
-.   . ,MMMMMMMMMMb\.                   {MMMMMH
--     |MMMMMMMMMMMMMMHb,               `MMMMM|
-:      |MMMMMMMMMMMMMMH'                &MMMM,
--       `#MMMMMMMMMMMM                 |MMMM6-
- :        `MMMMMMMMMM+                 ]MMMT/
-  .       `MMMMMMMP"                   HMM*`
-   -       |MMMMMH'                   ,M#'-
-    '.     :MMMH|                       .-
-      .     |MM                        -           BasedRecon v1.0.2
-       ` .   `#?..    .             ..'   [ MODULE: CORPORATE ENTITIES RECON ]
-           -.     _.             .-
-              '-|.#qo__,,ob=~~-''
+              _-o#&&*''''?d:>b\_
+          _o/"`''  '',, dMF9MMMMMHo_
+       .o&#'        `"MbHMMMMMMMMMMMHo.
+     .o"" '         vodM*$&&HMMMMMMMMMM?.
+    ,'              $M&ood,~'`(&##MMMMMMH\
+   /               ,MMMMMMM#b?#bobMMMMHMMML    
+  &              ?MMMMMMMMMMMMMMMMM7MMM$R*Hk
+ ?$.            :MMMMMMMMMMMMMMMMMMM/HMMM|`*L
+|               |MMMMMMMMMMMMMMMMMMMMbMH'   T,
+$H#:            `*MMMMMMMMMMMMMMMMMMMMb#}'  `?
+]MMH#             ""*""""*#MMMMMMMMMMMMM'    -
+MMMMMb_                   |MMMMMMMMMMMP'     :
+HMMMMMMMHo                 `MMMMMMMMMT       .
+?MMMMMMMMP                  9MMMMMMMM}       -
+-?MMMMMMM                  |MMMMMMMMM?,d-    '
+ :|MMMMMM-                 `MMMMMMMT .M|.   :
+  .9MMM[                    &MMMMM*' `'    .
+   :9MMk                    `MMM#"        -
+     &M}                     `          .-
+      `&.                             .
+        `~,   .                     ./
+            . _                  .-
+              '`--._,dd###pp=""'
+                                 BasedRecon v1.0.2  ·  OSINT & Attack Surface Toolkit  ·  16 modules
+
+
