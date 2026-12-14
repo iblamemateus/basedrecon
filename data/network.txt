@@ -5,7 +5,7 @@
   .;'  ,;'             `;,  `;,           
  .;'  ,;'  ,;'     `;,  `;,  `;,
  ::   ::   :   ( )   :   ::   ::
- ':.  ':.  ':. /_\  ,:'  ,:'  ,:'         BasedRecon v1.0.2
-  ':.  ':.    /___\    ,:'  ,:'     [ MODULE: NETWORK, PORTS, SERVICES AND SHODAN INSPECT ]
-   ':.       /_____\      ,:'
+ ':.  ':.  ':. /_\  ,:'  ,:'  ,:'        
+  ':.  ':.    /___\    ,:'  ,:'    
+   ':.       /_____\      ,:'       BasedRecon v1.0.2  ·  OSINT & Attack Surface Toolkit  ·  16 modules
             /       \     

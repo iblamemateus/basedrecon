@@ -6,7 +6,4 @@
 ██████╔╝██║  ██║███████║███████╗██████╔╝██║  ██║███████╗╚██████╗╚██████╔╝██║ ╚████║
 ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝                                                                                                                                                                
                                                                                 
-       =[               BasedRecon v1.0.2                         ]=
-+ -- --=[ Open-Source Intelligence & Corporate/Identity Recon     ]=-- -- +
-       =[ Project URL https://github.com/iblamemateus/basedrecon  ]= 
-
+   BasedRecon v1.0.2  ·  OSINT & Attack Surface Toolkit  ·  16 modules  

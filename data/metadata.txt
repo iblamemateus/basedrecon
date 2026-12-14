@@ -1,8 +1,8 @@
                .__=\__                  .__==__,
             jf'      ~~=\,         _=/~'      `\,
         ._jZ'            `\q,   /=~             `\__
-       j5(/                 `\./                  V\\,        BasedRecon v1.0.2
-     .Z))' _____              |             .____, \)/\   Metadata analysis module
+       j5(/                 `\./                  V\\,        
+     .Z))' _____              |             .____, \)/\   BasedRecon v1.0.2  ·  OSINT & Attack Surface Toolkit  ·  16 modules
     j5(K=~~     ~~~~\=_,      |      _/=~~~~'    `~~+K\\,
   .Z)\/                `~=L   |  _=/~                 t\ZL
  j5(_/.__/===========\__   ~q |j/   .__============___/\J(N,

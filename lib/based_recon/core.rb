@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "io/console"
 require "tty-prompt"
 require "socket"
 
@@ -33,7 +34,13 @@ module BasedRecon
     end
 
     def pivot_key(klass, target)
-      host = target.to_s.strip.downcase.sub(%r{\Ahttps?://}, "").split("/").first.to_s.sub(/:\d+\z/, "")
+      host = target.to_s.strip.downcase
+                   .sub(%r{\A[a-z][a-z0-9+.\-]*://}, "")
+                   .split(%r{[/?#\\]})
+                   .first.to_s
+                   .sub(/\A.*@/, "")
+                   .sub(/:\d+\z/, "")
+                   .chomp(".")
       "#{klass}|#{host}"
     end
   end
@@ -44,9 +51,15 @@ module BasedRecon
       120, 157, 157, 46, 40, 34, 40, 46, 46, 46,
       120, 157, 157, 46
     ].freeze
+
     DATA_DIR       = File.expand_path("../../data", __dir__)
     DEFAULT_BANNER = File.join(DATA_DIR, "banner.txt")
-    MIN_BOX_WIDTH  = 90
+
+    ACCENT = "\e[38;5;78m"
+    TITLE  = "\e[97m"
+    DESC   = "\e[38;5;246m"
+    MUTED  = "\e[38;5;242m"
+    RESET  = "\e[0m"
 
     OPTIONS = [
       {
@@ -111,13 +124,13 @@ module BasedRecon
           },
           {
             title: "CMS & WAF Technology Inspector",
-            desc: "[\e[92mACTIVE\e[0m\e[37m] CMS & WAF/CDN detection, and OWASP headers",
+            desc: "[ACTIVE] CMS & WAF/CDN detection, and OWASP headers",
             class_name: "WebInspector",
             prompt: "target URL"
           },
           {
             title: "Massive Complete Recon",
-            desc: "[\e[4;33mAUTO\e[0m\e[37m] Full OSINT pipeline + Live Local HTML Report Server",
+            desc: "[AUTO] Full OSINT pipeline + Live Local HTML Report Server",
             class_name: "MassiveRecon",
             prompt: "target domain (e.g. company.com)"
           }
@@ -154,7 +167,7 @@ module BasedRecon
           },
           {
             title: "Fast Web Vuln Scanner",
-            desc: "[\e[92mACTIVE\e[0m\e[37m] Fast CVE Lookup, CORS & Critical Files exposure",
+            desc: "[ACTIVE] Server fingerprint, CVE lookup & CORS check",
             class_name: "VulnSpider",
             prompt: "target URL (e.g. https://example.com)"
           }
@@ -190,32 +203,24 @@ module BasedRecon
       loop do
         clear_screen
         display_banner("main")
-        display_hud("Modular OSINT Toolkit v1.0.2")
         puts ""
-        render_menu_box(
-          "MAIN MENU // BASEDRECON",
-          OPTIONS,
-          exit_key: "0",
-          exit_title: "Exit",
-          exit_desc: "Exit from BasedRecon to your terminal"
-        )
-        puts "\e[90m  Tip: select [1-5], type 'console' for interactive mode, or [0] to exit.\e[0m"
+        render_menu("MAIN MENU // BASEDRECON", OPTIONS, exit_title: "Exit")
+        puts wrap_line("  #{MUTED}Tip: select [1-5], 'console' for interactive mode, or [0] to exit.#{RESET}")
 
         begin
           input = ask_option("main")
-          if %w[console --c -c --console].include?(input)
+
+          if %w[console --c -c --console].include?(input.downcase)
             Console.start
             next
           elsif input == "0"
-            puts "\n\e[92m[*] Exiting BasedRecon...\e[0m"
+            puts "\n  #{ACCENT}[*] Exiting BasedRecon...#{RESET}"
             break
           end
 
-          index = input.to_i - 1
-          choice = (input.match?(/\A\d+\z/) && index >= 0) ? OPTIONS[index] : nil
-
+          choice = parse_choice(input, OPTIONS)
           unless choice
-            puts "\e[31m[-] Invalid option '#{input}'.\e[0m"
+            puts "  \e[31m[-] Invalid option '#{input}'.#{RESET}"
             sleep 0.8
             next
           end
@@ -230,7 +235,7 @@ module BasedRecon
           end
         rescue Interrupt
           puts ""
-          break if PROMPT.yes?("\e[31m[-]\e[0m Keyboard Interrupt! Are you sure you want to exit?", default: false)
+          break if PROMPT.yes?("  \e[31m[-]#{RESET} Keyboard Interrupt! Are you sure you want to exit?", default: false)
         end
       end
     end
@@ -242,24 +247,15 @@ module BasedRecon
         loop do
           clear_screen
           display_banner(category[:context])
-          display_hud("Module Category: #{category[:context].upcase}")
           puts ""
-          render_menu_box(
-            "#{category[:title].upcase} // BASEDRECON",
-            category[:modules],
-            exit_key: "0",
-            exit_title: "Back",
-            exit_desc: "Return to main menu"
-          )
+          render_menu(category[:title], category[:modules], exit_title: "Back")
 
           input = ask_option(category[:context])
           break if %w[0 99 back].include?(input.downcase)
 
-          index = input.to_i - 1
-          mod_choice = (input.match?(/\A\d+\z/) && index >= 0) ? category[:modules][index] : nil
-
+          mod_choice = parse_choice(input, category[:modules])
           unless mod_choice
-            puts "\e[31m[-] Invalid option '#{input}'.\e[0m"
+            puts "  \e[31m[-] Invalid option '#{input}'.#{RESET}"
             sleep 0.8
             next
           end
@@ -269,114 +265,137 @@ module BasedRecon
       end
 
       def execute_module(mod_config, context_name)
-        class_ = Object.const_get(mod_config[:class_name])
+        klass = Object.const_get(mod_config[:class_name])
 
-        if mod_config[:prompt]
-          ask_label = "\n\e[4;92mbasedrecon\e[0m (\e[91m#{context_name}\e[0m) [\e[96m#{mod_config[:prompt]}\e[0m]>"
-          target = PROMPT.ask(ask_label) do |q|
-            q.required(true, "\e[31m[!] Target cannot be empty!\e[0m")
+        target = if mod_config[:prompt]
+          label = "\n  #{ACCENT}basedrecon#{RESET} (\e[91m#{context_name}#{RESET}) [\e[96m#{mod_config[:prompt]}#{RESET}]>"
+          PROMPT.ask(label) do |q|
+            q.required(true, "  \e[31m[!] Target cannot be empty!#{RESET}")
             q.modify(:strip)
           end
-          class_.new(target).run
-        else
-          class_.new.run
         end
+
+        target ? klass.new(target).run : klass.new.run
       rescue NameError
-        puts "\e[31m[-] Module class '#{mod_config[:class_name]}' is not available yet.\e[0m"
-      rescue StandardError => error
-        puts "\e[31m[-] Module error: #{error.message}\e[0m"
+        puts "  \e[31m[-] Module class '#{mod_config[:class_name]}' is not available yet.#{RESET}"
+      rescue StandardError => e
+        puts "  \e[31m[-] Module error: #{e.message}#{RESET}"
       ensure
         pause_screen
       end
 
       def ask_option(context_name)
-        label = "\n\e[4;92mbasedrecon\e[0m (\e[91m#{context_name}\e[0m)>"
+        label = "\n  #{ACCENT}basedrecon#{RESET} (\e[91m#{context_name}#{RESET})>"
         PROMPT.ask(label) { |q| q.modify(:strip) }.to_s
       end
 
-      def display_hud(engine_label)
-        operator = %w[ANONYMOUS UNKNOWN BASED-HUMAN].sample
-        machine  = ["recon-host", "basedrecon host"].sample
-        now      = Time.now.strftime("%d/%m/%Y %H:%M:%S")
+      def parse_choice(input, list)
+        return nil unless input.match?(/\A\d+\z/)
 
-        line1 = "\e[90mOPERATOR :\e[0m \e[97m#{operator.ljust(14)}\e[0m " \
-                "      \e[90mHOST     :\e[0m \e[97m#{machine.ljust(16)}\e[0m " \
-
-        line2 = "\e[90mDATE     :\e[0m \e[97m#{now.ljust(19)}\e[0m " \
-                "\e[90mENGINE    :\e[0m \e[97m#{engine_label}\e[0m"
-
-        width = [MIN_BOX_WIDTH, visible_length(line1), visible_length(line2)].max
-
-        puts "\e[90m┌#{'─' * (width + 2)}┐\e[0m"
-        puts box_row(line1, width)
-        puts box_row(line2, width)
-        puts "\e[90m└#{'─' * (width + 2)}┘\e[0m"
+        idx = input.to_i - 1
+        idx >= 0 ? list[idx] : nil
       end
 
-      def render_menu_box(header_title, items, exit_key:, exit_title:, exit_desc:)
-        title_col = [items.map { |i| i[:title].length }.max.to_i, exit_title.length, 24].max + 2
+      def render_menu(title, items, exit_title:)
+        puts "  #{ACCENT}\e[1m#{title}#{RESET}"
+        puts "  #{MUTED}#{'-' * [title.length, cols - 4].min}#{RESET}"
 
-        rows = items.map.with_index(1) do |item, idx|
-          "\e[92m[\e[97m#{idx}\e[92m]\e[0m \e[97m#{item[:title].ljust(title_col)}\e[0m \e[90m-\e[0m \e[97m#{item[:desc]}\e[0m"
+        items.each_with_index do |item, idx|
+          puts "  #{ACCENT}#{idx + 1})#{RESET} #{TITLE}#{item[:title]}#{RESET}"
+          desc = plain(item[:desc])
+          puts wrap_line("     #{DESC}#{desc}#{RESET}") unless desc.empty?
         end
 
-        rows << "\e[91m[#{exit_key}]\e[0m \e[90m#{exit_title.ljust(title_col)} - #{exit_desc}\e[0m"
-
-        max_row = rows.map { |r| visible_length(r) }.max.to_i
-        width = [MIN_BOX_WIDTH, max_row, header_title.length + 10].max
-
-        dashes_after = [width - header_title.length - 4, 2].max
-        puts "\e[90m┌──[ \e[92m#{header_title}\e[90m ]#{'─' * dashes_after}┐\e[0m"
-        rows.each { |r| puts box_row(r, width) }
-        puts "\e[90m└#{'─' * (width + 2)}┘\e[0m"
+        puts ""
+        puts "  #{ACCENT}0)#{RESET} #{TITLE}#{exit_title}#{RESET}"
       end
 
-      def box_row(content, width)
-        pad = [width - visible_length(content), 0].max
-        "\e[90m│\e[0m #{content}#{' ' * pad} \e[90m│\e[0m"
+      def display_banner(context = "main")
+        banner_file = File.join(DATA_DIR, "#{context}.txt")
+        banner_file = DEFAULT_BANNER unless File.exist?(banner_file)
+        return puts("  \e[33m[!] Banner file not found at: #{banner_file}#{RESET}") unless File.exist?(banner_file)
+
+        lines = File.readlines(banner_file, chomp: true, encoding: "UTF-8").map(&:rstrip)
+
+        if context == "main"
+          art_lines = lines.reject { |l| l.include?("=[") }
+          max_len = [art_lines.map(&:length).max.to_i, 1].max
+
+          lines.each do |line|
+            if line.include?("=[")
+              clean = plain(line)
+              puts wrap_line("  #{DESC}#{clean}#{RESET}") unless clean.empty?
+            elsif cols >= max_len + 4
+              colored = line.chars.map.with_index do |c, i|
+                "\e[38;5;#{GREENS[[i * GREENS.size / max_len, GREENS.size - 1].min]}m#{c}"
+              end.join
+              puts "  #{colored}#{RESET}"
+            end
+          end
+        else
+          max_len = [lines.map { |l| plain(l).length }.max.to_i, 1].max
+          lines.each do |line|
+            vis = plain(line)
+            next if vis.empty?
+
+            if cols >= max_len + 4
+              puts "  #{ACCENT}#{line}#{RESET}"
+            elsif vis.length < cols - 4
+              puts wrap_line("  #{ACCENT}#{vis}#{RESET}")
+            end
+          end
+        end
       end
 
-      def visible_length(str)
-        str.gsub(/\e\[[0-9;]*m/, "").length
+      def plain(str)
+        str.to_s.gsub(/\e\[[0-9;]*m/, "").strip
+      end
+
+      def cols
+        w = IO.console&.winsize&.last.to_i
+        w = ENV["COLUMNS"].to_i if w <= 0
+        w > 0 ? w : 80
+      rescue StandardError
+        80
+      end
+
+      def wrap_line(colored_str)
+        max_w = [cols - 2, 20].max
+        words = plain(colored_str).split(/\s+/)
+        return colored_str if words.empty?
+
+        prefix = colored_str[/\A\s*(\e\[[0-9;]*m)*/] || ""
+        color = colored_str.include?(DESC) ? DESC : ""
+        current = +""
+        out = []
+
+        words.each do |word|
+          candidate = current.empty? ? word : "#{current} #{word}"
+          if candidate.length <= max_w
+            current = candidate
+          else
+            out << "#{prefix}#{color}#{current}#{RESET}"
+            current = word
+          end
+        end
+        out << "#{prefix}#{color}#{current}#{RESET}" unless current.empty?
+        out.join("\n")
       end
 
       def clear_screen
         Gem.win_platform? ? system("cls") : system("clear")
       end
 
-      def display_banner(context = "main")
-        custom_banner = File.join(DATA_DIR, "#{context}.txt")
-        banner_file = File.exist?(custom_banner) ? custom_banner : DEFAULT_BANNER
-
-        unless File.exist?(banner_file)
-          puts "\e[33m[!] Banner file not found at: #{banner_file}\e[0m"
-          return
-        end
-
-        if context == "main"
-          lines = File.readlines(banner_file, chomp: true, encoding: "UTF-8").map(&:rstrip)
-          art_lines = lines.reject { |l| l.include?("=[") }
-          max_len = [art_lines.map(&:length).max.to_i, 1].max
-
-          lines.each do |line|
-            if line.include?("=[")
-              puts "\e[97m#{line.strip.center(MIN_BOX_WIDTH + 4)}\e[0m"
-              next
-            end
-
-            puts line.chars.map.with_index { |c, i|
-              color = GREENS[[i * GREENS.size / max_len, GREENS.size - 1].min]
-              "\e[38;5;#{color}m#{c}"
-            }.join + "\e[0m"
-          end
-        else
-          puts "\e[92m#{File.read(banner_file, encoding: 'UTF-8')}\e[0m"
-        end
-      end
-
       def pause_screen
-        puts "\e[90m#{'-' * 50}\e[0m"
-        PROMPT.keypress("\e[90mPress [ENTER] to return...\e[0m", keys: [:return])
+        if $stdin&.tty?
+          PROMPT.keypress("  #{MUTED}Press [ENTER] to return...#{RESET}", keys: [:return])
+        else
+          print "  #{MUTED}Press [ENTER] to return...#{RESET}"
+          $stdout.flush
+          $stdin&.gets
+        end
+      rescue StandardError
+        return nil
       end
     end
   end

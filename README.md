@@ -80,11 +80,6 @@ The Visual HUD groups modules by category, so you can go straight to the tools y
   </tr>
   <tr>
     <td align="center" width="50%"><a href="images/example05.png"><img src="images/example05.png" alt="BasedRecon gallery screenshot 5" width="440"></a></td>
-    <td align="center" width="50%"><a href="images/example06.png"><img src="images/example06.png" alt="BasedRecon gallery screenshot 6" width="440"></a></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="images/example07.png"><img src="images/example07.png" alt="BasedRecon gallery screenshot 7" width="440"></a></td>
-    <td align="center" width="50%"><a href="images/example08.png"><img src="images/example08.png" alt="BasedRecon Network and Infrastructure menu" width="440"></a></td>
   </tr>
 </table>
 
@@ -235,6 +230,12 @@ basedrecon (individual/email) > run
 | **IP Geolocation & ASN** | Extracts approximate geographic coordinates, ISP details, and BGP ASN information. |
 | **BSSID / MAC Inspector** | Identifies hardware vendors via OUI lookup and inspects MAC/BSSID address properties. |
 | **Fast Web Vuln Scanner (VulnSpider)** | Performs CVE lookups, CORS misconfiguration checks, and exposure checks with `y/N` pivoting to **Shodan Host Recon**. |
+=======
+| **Domain & Subdomains** | Summarizes DNS records and related hostnames for inventory review. |
+| **Shodan Host Recon** | Summarizes public infrastructure and service information. |
+| **IP Geolocation & ASN** | Looks up approximate IP geolocation and network ownership information. |
+| **BSSID / MAC Inspector** | Uses hardware address prefixes to identify manufacturers and summarize address properties. |
+| **Fast Web Vuln Scanner (VulnSpider)** | Server fingerprint, CVE lookup & CORS check |
 
 ### 4. Metadata & File Forensics
 
