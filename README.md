@@ -230,7 +230,6 @@ basedrecon (individual/email) > run
 | **IP Geolocation & ASN** | Extracts approximate geographic coordinates, ISP details, and BGP ASN information. |
 | **BSSID / MAC Inspector** | Identifies hardware vendors via OUI lookup and inspects MAC/BSSID address properties. |
 | **Fast Web Vuln Scanner (VulnSpider)** | Performs CVE lookups, CORS misconfiguration checks, and exposure checks with `y/N` pivoting to **Shodan Host Recon**. |
-=======
 | **Domain & Subdomains** | Summarizes DNS records and related hostnames for inventory review. |
 | **Shodan Host Recon** | Summarizes public infrastructure and service information. |
 | **IP Geolocation & ASN** | Looks up approximate IP geolocation and network ownership information. |
